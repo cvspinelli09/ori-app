@@ -1897,3 +1897,22 @@
   .catalogo2-export-text { display: none; }
   .catalogo2-export-icon { display: inline; font-size: 19px; }
 }
+
+.catalogo2-card-image {
+  position: relative;
+}
+
+.catalogo2-launch-badge {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  z-index: 1;
+  padding: 7px 6px 14px;
+  background: #174881;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+  pointer-events: none;
+}

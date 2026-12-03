@@ -489,3 +489,11 @@
   .pdfpage-root:not(.pdf-images-ready) #pdfPagesWrap { display: none !important; }
   .pdfpage-root:not(.pdf-images-ready)::after { display: block; content: 'Impressão bloqueada: aguarde o carregamento de todas as imagens ou tente novamente na pré-visualização.'; padding: 20mm; font-size: 14pt; color: #111; }
 }
+
+.pdf-catalog-card .pdf-launch-label {
+  margin: 2px 0;
+  color: #b42116;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}

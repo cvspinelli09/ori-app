@@ -3,18 +3,18 @@ import { useAuth } from '../context/AuthContext';
 
 export function ProtectedRoute({ roles, children }) {
   const { session, profile, loading } = useAuth();
+  const perfilDaSessao =
+    Boolean(session?.user?.id) && profile?.id === session.user.id;
 
-  if (loading) return <p>Carregando...</p>;
+  if (loading && !perfilDaSessao) {
+    return <p>Carregando...</p>;
+  }
 
   if (!session) {
     return <Navigate to="/login" replace />;
   }
 
-  if (!profile) {
-    return <Navigate to="/" replace />;
-  }
-
-  if (profile.ativo === false) {
+  if (!perfilDaSessao || profile.ativo === false) {
     return <Navigate to="/" replace />;
   }
 

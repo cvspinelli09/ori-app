@@ -227,7 +227,9 @@ function ProductCard({ p }) {
             {' '}• Original {formatCodigoOriginal(p.original)}
           </span>
         </div>
-
+        {p.lancamento === true && (
+          <div className="pdf-launch-label">Lançamento</div>
+        )}
         <div className="name" title={titulo}>{titulo}</div>
 
         {aplicacao && (
@@ -758,6 +760,7 @@ function createMeasurer() {
             Cód. ${p.codigo}
             <span class="conv">• Original ${formatCodigoOriginal(p.original)}</span>
           </div>
+          ${p.lancamento === true ? '<div class="pdf-launch-label">Lançamento</div>' : ''}
           <div class="name">${titulo}</div>
           ${aplicacao ? `<div class="app">${aplicacao}</div>` : ''}
         </div>

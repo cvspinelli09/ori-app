@@ -212,6 +212,12 @@ function formatDatePtBr(iso) {
   return new Date(iso).toLocaleDateString('pt-br');
 }
 
+function normalizeSelectedLines(lines = []) {
+  return [...new Set(
+    lines.map((linha) => isFamiliesOption(linha) ? 'Famílias' : linha)
+  )];
+}
+
 function formatMultiSelectLabel(selected, allLabel) {
   if (selected.length === 0) return allLabel;
   if (selected.length <= 2) return selected.join(', ');
@@ -321,9 +327,6 @@ export function Catalogo2() {
   const [produtos, setProdutos] = useState([]);
   const [catalogCategories, setCatalogCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [incluirFamilias, setIncluirFamilias] = useState(false);
-  const [generationMenuOpen, setGenerationMenuOpen] = useState(false);
-  const generationMenuRef = useRef(null);
   const editorial = useEditorialFamilies();
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('marca');
@@ -391,7 +394,7 @@ export function Catalogo2() {
 
   function applyFiltros(filtros) {
   setSelectedCategories(filtros.categories ?? []);
-  setSelectedLines(filtros.lines ?? []);
+  setSelectedLines(normalizeSelectedLines(filtros.lines ?? []));
   setSelectedBrands(filtros.brands ?? []);
   setApplicationSearch(filtros.application ?? '');
   setCodeOriSearch(filtros.code ?? '');
@@ -451,30 +454,25 @@ export function Catalogo2() {
     });
     return () => { cancelled = true; };
   }, [session]);
-  useEffect(() => {
-    if (!generationMenuOpen) return;
-    function close(event) { if (!generationMenuRef.current?.contains(event.target)) setGenerationMenuOpen(false); }
-    function key(event) { if (event.key === 'Escape') { setGenerationMenuOpen(false); generationMenuRef.current?.querySelector('[aria-controls]')?.focus(); } }
-    document.addEventListener('pointerdown', close); document.addEventListener('keydown', key);
-    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', key); };
-  }, [generationMenuOpen]);
-
   function handleGenerateCatalog() {
     if (loading) { showToast('Aguarde o carregamento dos produtos.'); return; }
+
+    const incluirFamilias = exibirFamilias;
+
     if (incluirFamilias && editorial.data.status !== 'ready') {
       showToast('Aguarde ou tente novamente o carregamento das Famílias.'); return;
     }
     try {
       const contract = createCatalogGeneration({
-        produtoIds: filteredList.map((produto) => produto.id), incluirFamilias,
-        familiaIds: incluirFamilias ? eligibleFamilies.map((family) => family.id) : [],
+        produtoIds: exibirProdutos ? filteredList.map((produto) => produto.id) : [],
+        incluirFamilias: exibirFamilias,
+        familiaIds: exibirFamilias ? eligibleFamilies.map((family) => family.id) : [],
         filtros: generationFilters,
       });
       if (!contract.produtoIds.length && !contract.familiaIds.length) {
         showToast('Nenhum produto ou Família corresponde a esta geração.'); return;
       }
       saveCatalogGeneration(localStorage, contract);
-      setGenerationMenuOpen(false); setIncluirFamilias(false);
       if (!session) {
         sessionStorage.setItem(PENDING_GENERATION_KEY, contract.id);
         navigate('/login', { state: { from: '/catalogo' } });
@@ -985,6 +983,11 @@ export function Catalogo2() {
   const generationFilters = { ...currentFiltros, search, categories: selectedCategoryNames ? [...selectedCategoryNames] : [] };
   const eligibleFamilies = relatedFamiliesForFilters(produtos, editorial.data.families, editorial.data.links,
     editorial.data.pages, editorial.data.familyLines, editorial.data.lines, generationFilters);
+
+    const exibirFamilias = selectedLines.some(isFamiliesOption);
+    const exibirProdutos =
+      !exibirFamilias || productLineFilters(selectedLines).length > 0;
+
     const displayProducts = useMemo(() => {
       const expanded = filteredList.flatMap((produto) => {
         const rawBrands =
@@ -1060,40 +1063,42 @@ export function Catalogo2() {
     }, [visibleCount, displayProducts.length]);
 
     const filterOptions = useMemo(() => {
-      const categories = new Set();
-      const brands = new Set();
-      const lines = new Set(['FAMÍLIAS']);
+    const brands = new Set();
 
-      produtos.forEach((p) => {
-        if (p.categoria) {
-          categories.add(p.categoria);
-        }
+    produtos.forEach((produto) => {
+      if (produto.marca) brands.add(produto.marca);
+    });
 
-        if (p.marca) {
-          brands.add(p.marca);
-    }
+    const lines = new Set(
+      editorial.data.lines
+        .filter((linha) =>
+          linha.ativo &&
+          !isFamiliesOption(linha.nome) &&
+          normalize(linha.nome).trim() !== 'familia'
+        )
+        .map((linha) => linha.nome)
+    );
 
-    if (p.linha) {
-      p.linha
-        .split(',')
-        .map((linha) => linha.trim())
-        .filter(Boolean)
-        .forEach((linha) => { if (!isFamiliesOption(linha)) lines.add(linha); });
-    }
-  });
+    const familiasAtivas = new Set(
+      editorial.data.families
+        .filter((familia) => familia.ativo)
+        .map((familia) => familia.id)
+    );
 
-  return {
-    categories: categoryTree.map((category) => category.nome),
+    const temPaginaPublicavel = editorial.data.pages.some((pagina) =>
+      pagina.ativo &&
+      pagina.imagem_url?.trim() &&
+      familiasAtivas.has(pagina.familia_id)
+    );
 
-    brands: [...brands].sort((a, b) =>
-      a.localeCompare(b, 'pt-BR')
-    ),
+    if (temPaginaPublicavel) lines.add('Famílias');
 
-    lines: [...lines].sort((a, b) =>
-      a.localeCompare(b, 'pt-BR')
-    ),
-  };
-}, [produtos, categoryTree]);
+    return {
+      categories: categoryTree.map((category) => category.nome),
+      brands: [...brands].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+      lines: [...lines],
+    };
+  }, [produtos, categoryTree, editorial.data]);
 
   return (
     <div className="catalogo2-page">
@@ -1135,17 +1140,16 @@ export function Catalogo2() {
             Catálogo atualizado
           </span>
 
-          <div className="catalogo2-generation" ref={generationMenuRef}>
-            <button type="button" className="catalogo2-export-btn" onClick={handleGenerateCatalog} aria-label="Gerar catálogo">
-              <span className="catalogo2-export-text">Gerar catálogo</span><span className="catalogo2-export-icon" aria-hidden="true">⇩</span>
+          <div className="catalogo2-generation">
+            <button
+              type="button"
+              className="catalogo2-export-btn"
+              onClick={handleGenerateCatalog}
+              aria-label="Gerar catálogo"
+            >
+              <span className="catalogo2-export-text">Gerar catálogo</span>
+              <span className="catalogo2-export-icon" aria-hidden="true">⇩</span>
             </button>
-            <button type="button" className="catalogo2-generation-toggle" aria-label="Opções de geração do catálogo"
-              aria-expanded={generationMenuOpen} aria-controls="catalogo2-generation-options" onClick={() => setGenerationMenuOpen((value) => !value)}>⌄</button>
-            {generationMenuOpen && <div id="catalogo2-generation-options" className="catalogo2-generation-options" role="group" aria-label="Opções do PDF">
-              <label className="catalogo2-include-families"><input type="checkbox" checked={incluirFamilias}
-                onChange={(event) => setIncluirFamilias(event.target.checked)} />Incluir Famílias relacionadas no PDF</label>
-              <button type="button" onClick={handleGenerateCatalog}>Gerar catálogo</button>
-            </div>}
           </div>
           {!session ? (
             <button
@@ -1299,7 +1303,7 @@ export function Catalogo2() {
                 label="Linha"
                 allLabel="Todas as linhas"
                 options={filterOptions.lines}
-                selected={selectedLines}
+                selected={normalizeSelectedLines(selectedLines)}
                 onChange={setSelectedLines}
               />
             </div>
@@ -1390,8 +1394,6 @@ export function Catalogo2() {
                 Minhas seleções
               </button>
 
-              <label className="catalogo2-include-families"><input type="checkbox" checked={incluirFamilias}
-                onChange={(event) => setIncluirFamilias(event.target.checked)} />Incluir Famílias relacionadas no PDF</label>
               <button
                 type="button"
                 className="catalogo2-btn-secondary"
@@ -1411,9 +1413,19 @@ export function Catalogo2() {
         <section className="catalogo2-content">
           <div className="catalogo2-results-header">
             <strong>
-              {loading
-                ? 'Carregando...'
-                : `${filteredList.length} produtos encontrados`}
+              {!exibirProdutos
+                ? editorial.data.status === 'loading'
+                  ? 'Carregando famílias...'
+                  : editorial.data.status === 'error'
+                    ? 'Famílias indisponíveis'
+                    : `${eligibleFamilies.length} ${
+                        eligibleFamilies.length === 1
+                          ? 'família encontrada'
+                          : 'famílias encontradas'
+                      }`
+                : loading
+                  ? 'Carregando...'
+                  : `${filteredList.length} produtos encontrados`}
             </strong>
                 <button
                     type="button"
@@ -1422,7 +1434,8 @@ export function Catalogo2() {
                     >
                 Filtros
                 </button>
-            <div className="catalogo2-sort">
+            {exibirProdutos && (
+              <div className="catalogo2-sort">
             <span>Ordenar por:</span>
 
             <select value={sortBy}onChange={(e) => {setSortBy(e.target.value); window.scrollTo({top: 0, behavior: 'smooth', });}}>
@@ -1435,9 +1448,12 @@ export function Catalogo2() {
                 <option value="descricao">Descrição</option>
             </select>
             </div>
+            )}
           </div>
 
-          <div className="catalogo2-grid">
+          {exibirProdutos && (
+            <>
+              <div className="catalogo2-grid">
             {!loading &&
               visibleProducts.map((p) => (
                 <article
@@ -1455,6 +1471,11 @@ export function Catalogo2() {
                     }}
                     >
                     <div className="catalogo2-card-image">
+                        {p.lancamento === true && (
+                          <span className="catalogo2-launch-badge" title="Lançamento">
+                            NOVO
+                          </span>
+                        )}
                         {p.foto_local ? (
                         <img
                             src={p.foto_local}
@@ -1486,7 +1507,17 @@ export function Catalogo2() {
               ))}
           </div>
           <div ref={loadMoreRef} className="catalogo2-load-more-sentinel" />
-          <RelatedFamilies related={eligibleFamilies} data={editorial.data} retry={editorial.retry} productsLoading={loading} productsComplete={visibleCount >= displayProducts.length} />
+          </>
+          )}
+          {exibirFamilias && (
+            <RelatedFamilies
+              related={eligibleFamilies}
+              data={editorial.data}
+              retry={editorial.retry}
+              productsLoading={exibirProdutos && loading}
+              productsComplete={!exibirProdutos || visibleCount >= displayProducts.length}
+            />
+          )}
         </section>
       </main>
       {detailProduct && (

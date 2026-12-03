@@ -129,7 +129,7 @@ export function compareFamilies(a, b) {
 
 export async function loadCatalogFamilies(client, signal) {
   const families = await readCatalogPages(() => client.from('catalogo_familias')
-    .select('id,nome,marca,veiculo,anos,ordem,ativo').eq('ativo', true).order('id'), signal);
+    .select('id,nome,marca,veiculo,anos,ordem,ativo').eq('ativo', true).order('ordem').order('id'), signal);
   const lines = await readCatalogPages(() => client.from('catalogo_linhas')
     .select('id,nome,ativo').eq('ativo', true).order('id'), signal);
   const pages = [], links = [], familyLines = [];

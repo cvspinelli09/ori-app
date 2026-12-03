@@ -167,6 +167,7 @@ function Admin2ProductEditModal({
   const [descricao, setDescricao] = useState(produto.descricao ?? '');
   const [pesoLiquido, setPesoLiquido] = useState(produto.peso_liquido ?? '');
   const [barras, setBarras] = useState(produto.barras ?? '');
+  const [lancamento, setLancamento] = useState(produto.lancamento === true);
 
   const normalizeLineName = (value) =>
     String(value ?? '')
@@ -587,6 +588,7 @@ function Admin2ProductEditModal({
 
       const payload = {
         codigo: codigo.trim(),
+        lancamento,
         original: original.trim() || null,
         numero_conversao:
           numeroConversao.trim() || null,
@@ -694,6 +696,15 @@ function Admin2ProductEditModal({
           <div className="admin2-modal-scroll">
             <section className="admin2-form-section">
               <h3>Produto</h3>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={lancamento}
+                  onChange={(event) => setLancamento(event.target.checked)}
+                  disabled={saving}
+                />
+                {' '}Marcar como lançamento
+              </label>
 
               <div className="admin2-media-row">
                 <div className="admin2-media-group">
