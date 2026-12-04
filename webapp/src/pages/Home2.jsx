@@ -1042,7 +1042,16 @@ export function Home2() {
 
         <div className="home2-footer-bottom">
           <div className="home2-container">
-            © 2026 Ori Indústria de Auto Peças. Todos os direitos reservados. Desenvolvido por Spinelli Web
+            © 2026 Ori Indústria de Auto Peças. Todos os direitos reservados. Desenvolvido por{' '}
+            <a
+              href="https://nexverso.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#145A96', fontWeight: 600 }}
+              className="hover:underline"
+            >
+              Nexverso
+            </a>
           </div>
         </div>
       </footer>
