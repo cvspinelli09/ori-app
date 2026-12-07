@@ -146,11 +146,12 @@ test('Lead simulado mantém produtos reais ou []; carregamento/imagens não regi
   assert.equal(client.inserts[0].payload.origem, 'catalogo_pdf');
 });
 
-test('Dois pontos de geração usam a mesma função/estado; somente o divisor final permanece', () => {
+test('Os dois pontos de geração compartilham a seleção de Famílias sem checkbox separado', () => {
   const source = fs.readFileSync(new URL('../../src/pages/Catalogo2.jsx', import.meta.url), 'utf8');
   assert.equal((source.match(/className="catalogo2-filter-divider"/g) ?? []).length, 1);
-  assert.equal((source.match(/checked=\{incluirFamilias\}/g) ?? []).length, 2);
-  assert.equal((source.match(/onClick=\{handleGenerateCatalog\}/g) ?? []).length, 3);
+  assert.doesNotMatch(source, /checked=\{incluirFamilias\}/);
+  assert.match(source, /const incluirFamilias = exibirFamilias/);
+  assert.equal((source.match(/onClick=\{handleGenerateCatalog\}/g) ?? []).length, 2);
   const savedFilters = source.slice(source.indexOf('function buildFiltrosSnapshot'), source.indexOf('function sameFiltros'));
   assert.equal(savedFilters.includes('incluirFamilias'), false);
   const pdf = fs.readFileSync(new URL('../../src/pages/CatalogoPdf2.jsx', import.meta.url), 'utf8');

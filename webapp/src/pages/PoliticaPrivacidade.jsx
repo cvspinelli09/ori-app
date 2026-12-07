@@ -10,7 +10,7 @@ export default function PoliticaPrivacidade() {
         <h1>Política de Privacidade</h1>
 
         <p className="privacy-updated">
-          Última atualização: 30 de setembro de 2026
+          Última atualização: 4 de dezembro de 2026
         </p>
 
         <p>
@@ -31,8 +31,8 @@ export default function PoliticaPrivacidade() {
         <p>
           Durante a utilização da plataforma, poderão ser coletados dados
           fornecidos diretamente pelo usuário, como nome, endereço de e-mail,
-          telefone, empresa e informações inseridas em formulários de contato
-          ou cadastro.
+          telefone, empresa, CNPJ, cargo, cidade e unidade federativa (UF),
+          além de informações inseridas em formulários de contato ou cadastro.
         </p>
 
         <p>
@@ -58,6 +58,7 @@ export default function PoliticaPrivacidade() {
           <li>responder solicitações enviadas pelos formulários de contato;</li>
           <li>possibilitar o relacionamento comercial entre a ORI e seus clientes, representantes e interessados;</li>
           <li>disponibilizar recursos e conteúdos relacionados aos produtos e serviços da ORI;</li>
+          <li>analisar a utilização da plataforma e gerar indicadores gerenciais, observados o consentimento quando exigido e as demais bases legais aplicáveis;</li>
           <li>manter a segurança, estabilidade e funcionamento da plataforma;</li>
           <li>cumprir obrigações legais ou regulatórias aplicáveis.</li>
         </ul>
@@ -106,31 +107,46 @@ export default function PoliticaPrivacidade() {
           utilização.
         </p>
 
-        <h2>5. Cookies e tecnologias de rastreamento</h2>
+        <h2>5. Cookies e tecnologias de análise</h2>
 
         <p>
-          Atualmente, a plataforma não utiliza ferramentas próprias de
-          rastreamento publicitário ou análise comportamental, como Meta Pixel
-          ou Google Analytics.
+          O site usa armazenamento essencial no navegador para manter sua sessão
+          e fazer o site e o catálogo funcionarem. Os cookies e tecnologias de
+          análise são opcionais. Recusá-los não prejudica o acesso à conta, ao
+          catálogo ou às demais funcionalidades essenciais.
         </p>
 
         <p>
-          Por esse motivo, a plataforma não utiliza, nesta versão, cookies de
-          publicidade ou ferramentas equivalentes com a finalidade de criar
-          perfis de navegação para campanhas de marketing.
+          Com sua autorização, o Google Analytics 4 mede visitas e interações para
+          melhorar o site e o catálogo. A ORI limita os dados enviados a informações
+          como página sem parâmetros, tipo de interação, contagens e códigos de
+          produtos do catálogo. Buscas são medidas sem enviar o texto digitado.
+          Nomes, e-mails, telefones, CNPJ e identificadores internos da conta
+          ficam fora dos eventos enviados pela ORI.
         </p>
 
         <p>
-          Determinados serviços externos utilizados pela plataforma poderão
-          empregar tecnologias próprias necessárias ao funcionamento de seus
-          serviços, de acordo com suas respectivas políticas de privacidade.
+          Com sua autorização, o Microsoft Clarity analisa interações, como
+          cliques e rolagem, em visitas sem login à página inicial e ao catálogo
+          público, quando a página atende aos critérios de privacidade da coleta.
+          O Clarity pode produzir gravações de navegação e mapas de calor.
+          A configuração aplica mascaramento a elementos como o formulário de
+          contato, os controles de conta, os campos de busca e as imagens do
+          catálogo. O catálogo com sessão iniciada, o login, a área da conta,
+          o PDF e os painéis de representantes e administração ficam fora dessa
+          coleta. A ORI não associa gravações a identificadores de contas.
         </p>
 
         <p>
-          Caso futuramente sejam implementadas ferramentas de análise,
-          publicidade ou rastreamento que exijam consentimento, esta Política
-          será atualizada e, quando aplicável, serão disponibilizados os
-          mecanismos apropriados de escolha e consentimento ao usuário.
+          Google e Microsoft podem usar cookies ou identificadores de navegador e
+          tratar dados técnicos, como dispositivo, navegador e informações de
+          conexão, para fornecer essas análises. A configuração da ORI desativa
+          as opções publicitárias dessas ferramentas. Sua escolha fica registrada
+          neste navegador. Use <strong>Preferências de privacidade</strong> para
+          mudar a escolha ou revogar sua autorização. A revogação impede novas
+          coletas por essas ferramentas neste navegador. A eliminação dos dados
+          coletados anteriormente pode ser solicitada à ORI, nas condições da
+          legislação aplicável.
         </p>
 
         <h2>6. Serviços de terceiros</h2>
@@ -142,15 +158,20 @@ export default function PoliticaPrivacidade() {
         </p>
 
         <p>
-          Atualmente, entre esses serviços estão tecnologias relacionadas ao
-          Google, utilizadas para autenticação e exibição de mapas, e ao
-          Supabase, utilizado na infraestrutura tecnológica da plataforma.
+          Entre esses serviços estão o Google, para autenticação e mapas, e o
+          Supabase, para autenticação, banco de dados e armazenamento. A
+          Cloudflare presta serviços de infraestrutura, segurança, distribuição
+          de conteúdo e estatísticas técnicas de tráfego. Esse processamento
+          técnico faz parte da operação do site. A medição opcional com Google
+          Analytics 4 e Microsoft Clarity depende da sua autorização.
         </p>
 
         <p>
           Esses fornecedores poderão realizar o tratamento de determinados
           dados técnicos de acordo com suas próprias políticas, termos e
-          medidas de segurança.
+          medidas de segurança. Conforme a infraestrutura utilizada, dados
+          poderão ser processados fora do Brasil, sujeitos aos mecanismos e
+          salvaguardas aplicáveis às transferências internacionais.
         </p>
 
         <h2>7. Compartilhamento de dados</h2>
@@ -184,11 +205,13 @@ export default function PoliticaPrivacidade() {
         <h2>9. Retenção dos dados</h2>
 
         <p>
-          Os dados pessoais serão mantidos pelo período necessário para cumprir
-          as finalidades para as quais foram coletados, atender obrigações
-          legais ou regulatórias, exercer direitos em processos administrativos,
-          judiciais ou arbitrais e preservar interesses legítimos quando
-          aplicável.
+          O período de retenção depende do tipo de dado e da finalidade de uso.
+          A ORI considera por quanto tempo o dado é necessário para operar o
+          serviço, cumprir obrigações legais ou regulatórias e exercer direitos
+          em processos administrativos, judiciais ou arbitrais, conforme o caso.
+          Nos serviços de terceiros, a disponibilidade dos dados também depende
+          do tipo de registro, das regras do fornecedor e das configurações
+          aplicáveis ao serviço contratado.
         </p>
 
         <p>
@@ -202,10 +225,11 @@ export default function PoliticaPrivacidade() {
         <p>
           Nos termos da legislação aplicável, especialmente da Lei nº
           13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD), o
-          titular poderá solicitar, quando aplicável, informações e providências
-          relacionadas aos seus dados pessoais, incluindo confirmação da
-          existência de tratamento, acesso, correção, anonimização, bloqueio,
-          eliminação e demais direitos previstos em lei.
+          titular pode solicitar confirmação da existência de tratamento,
+          acesso, correção e informações sobre as entidades públicas e privadas
+          com as quais houve compartilhamento. Também pode solicitar, quando
+          aplicável, anonimização, bloqueio, eliminação ou portabilidade dos
+          dados, além de revogar o consentimento.
         </p>
 
         <p>

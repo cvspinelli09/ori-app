@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { analytics } from '../lib/analytics';
+import { useCatalogAnalytics } from '../lib/analytics/useCatalogAnalytics';
 import '../styles/catalogo2.css';
 import { isFamiliesOption, productLineFilters, requireTextProductId, readCatalogPages,
   relatedFamiliesForFilters, normalize, normalizeCode, matchesSearch, familyViewerPages, loadCatalogFamilies } from '../lib/catalogoFamilias';
@@ -9,6 +11,7 @@ import { createCatalogGeneration, saveCatalogGeneration, readCatalogGeneration, 
   PENDING_GENERATION_KEY } from '../lib/catalogoGeneration';
 
 const PENDING_SELECTION_KEY = 'catalogo2_pending_selection';
+const LOGIN_FROM_CATALOG = '/login?origem=catalogo';
 
 function FamilyPageImage({ page, familyName }) {
   const [status, setStatus] = useState('loading');
@@ -18,7 +21,7 @@ function FamilyPageImage({ page, familyName }) {
       {status === 'loading' && <p role="status">Carregando imagem...</p>}
       {status === 'error' && <div role="alert"><p>Não foi possível carregar esta página.</p>
         <button type="button" onClick={() => { setStatus('loading'); setAttempt((value) => value + 1); }}>Tentar novamente</button></div>}
-      <img key={attempt} src={page.imagem_url} alt={page.titulo || `Página editorial de ${familyName}`}
+      <img key={attempt} src={page.imagem_url} alt={page.titulo || `Página editorial de ${familyName}`} data-clarity-mask="true"
         hidden={status === 'error'} onLoad={() => setStatus('ready')} onError={() => setStatus('error')} />
     </div>
     {page.titulo && <figcaption>{page.titulo}</figcaption>}
@@ -30,19 +33,24 @@ function FamilyViewer({ family, pages, onClose }) {
   const closeRef = useRef(null);
   const titleId = useId();
   const [index, setIndex] = useState(0);
+  const reported = useRef(false);
   useEffect(() => {
     const dialog = dialogRef.current;
     const opener = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
+    if (pages.length && !reported.current) {
+      reported.current = true;
+      analytics.track('family_viewed');
+    }
     closeRef.current?.focus({ preventScroll: true });
     return () => {
       dialog.close();
       document.body.style.overflow = previousOverflow;
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     };
-  }, []);
+  }, [pages]);
 
   const move = (direction) => setIndex((current) => Math.max(0, Math.min(pages.length - 1, current + direction)));
   return <dialog ref={dialogRef} className="catalogo2-family-viewer" data-multiple-pages={pages.length > 1} aria-modal="true" aria-labelledby={titleId}
@@ -113,7 +121,7 @@ function RelatedFamilies({ related, data, retry, productsLoading, productsComple
       onClick={retry}>Tentar novamente</button></p>}
     {data.status === 'ready' && <div className="catalogo2-family-grid">{related.map((family) => <article className="catalogo2-family-card" key={family.id}>
       <button type="button" className="catalogo2-family-open" aria-label={'Abrir páginas da Família ' + family.nome} onClick={() => setViewer({ family, pages: familyViewerPages(family.id, data.pages) })} />
-      <div className="catalogo2-family-cover"><img src={family.cover.imagem_url} loading="lazy" alt={family.cover.titulo || family.nome}
+    <div className="catalogo2-family-cover"><img src={family.cover.imagem_url} loading="lazy" alt={family.cover.titulo || family.nome} data-clarity-mask="true"
         onError={(event) => { event.currentTarget.hidden = true; event.currentTarget.nextElementSibling.hidden = false; }} />
         <span hidden>Imagem indisponível</span></div>
       <div className="catalogo2-family-body"><span className="catalogo2-family-label">Família</span>
@@ -322,12 +330,19 @@ export function Catalogo2() {
 
   const categoryFromUrl =
     searchParams.get('categoria')?.trim() || '';
-  const { session, profile, signOut } = useAuth();
+  const { session, profile, signOut, loading: authLoading } = useAuth();
+  const consent = useSyncExternalStore(analytics.subscribe, analytics.getChoice);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [produtos, setProdutos] = useState([]);
   const [catalogCategories, setCatalogCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const editorial = useEditorialFamilies();
+
+  useEffect(() => {
+    if (consent === 'accepted' && !authLoading && !session && !loading && editorial.data.status === 'ready') {
+      analytics.startCatalogClarity(produtos, editorial.data.pages);
+    }
+  }, [authLoading, consent, editorial.data, loading, produtos, session]);
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('marca');
   const [selectedCategories, setSelectedCategories] = useState([]);
@@ -423,7 +438,7 @@ export function Catalogo2() {
 
   function requireLoginThen(intent) {
     localStorage.setItem(PENDING_SELECTION_KEY, JSON.stringify({ intent, filtros: currentFiltros }));
-    navigate('/login', { state: { from: '/catalogo' } });
+    navigate(LOGIN_FROM_CATALOG, { state: { from: '/catalogo' } });
   }
 
   function handleClickSaveSelecao() {
@@ -473,9 +488,12 @@ export function Catalogo2() {
         showToast('Nenhum produto ou Família corresponde a esta geração.'); return;
       }
       saveCatalogGeneration(localStorage, contract);
+      analytics.track('pdf_requested', {
+        product_count: contract.produtoIds.length, family_count: contract.familiaIds.length,
+      }, { key: contract.id });
       if (!session) {
         sessionStorage.setItem(PENDING_GENERATION_KEY, contract.id);
-        navigate('/login', { state: { from: '/catalogo' } });
+        navigate(LOGIN_FROM_CATALOG, { state: { from: '/catalogo' } });
         return;
       }
       window.open(generationUrl(contract.id), '_blank', 'noopener,noreferrer');
@@ -512,6 +530,7 @@ export function Catalogo2() {
       .single();
     setSaving(false);
     if (error) { showToast(`Erro ao salvar: ${error.message}`); return; }
+    analytics.track('selection_saved', { selection_action: 'create' });
     setShowSaveModal(false);
     setOpenSelectionId(data.id);
     setOpenSelectionName(data.nome);
@@ -521,11 +540,13 @@ export function Catalogo2() {
 
   async function handleSaveChanges() {
     if (!openSelectionId) return;
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('catalogo_selecoes')
       .update({ filtros: currentFiltros, updated_at: new Date().toISOString() })
-      .eq('id', openSelectionId);
+      .eq('id', openSelectionId)
+      .select('id');
     if (error) { showToast(`Erro ao salvar alterações: ${error.message}`); return; }
+    if (data?.length) analytics.track('selection_saved', { selection_action: 'update' });
     setOpenSelectionSnapshot(currentFiltros);
     showToast('Alterações salvas.');
   }
@@ -559,11 +580,13 @@ export function Catalogo2() {
   async function handleConfirmRename(sel) {
     const novoNome = renameValue.trim();
     if (!novoNome) return;
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('catalogo_selecoes')
       .update({ nome: novoNome, updated_at: new Date().toISOString() })
-      .eq('id', sel.id);
+      .eq('id', sel.id)
+      .select('id');
     if (error) { showToast(`Erro ao renomear: ${error.message}`); return; }
+    if (data?.length) analytics.track('selection_saved', { selection_action: 'rename' });
     setMySelections((list) => list.map((s) => (s.id === sel.id ? { ...s, nome: novoNome } : s)));
     if (openSelectionId === sel.id) setOpenSelectionName(novoNome);
     setRenamingId(null);
@@ -1036,6 +1059,14 @@ export function Catalogo2() {
     }, [filteredList, selectedBrands, sortBy]);
 
     const visibleProducts = displayProducts.slice(0, visibleCount);
+    useCatalogAnalytics({
+      ready: !loading,
+      categories: selectedCategories, lines: selectedLines, brands: selectedBrands,
+      searches: [search, applicationSearch, codeOriSearch, originalSearch, conversionSearch, barcodeSearch],
+      resultCount: exibirProdutos ? filteredList.length :
+        editorial.data.status === 'ready' ? eligibleFamilies.length : undefined,
+      products: exibirProdutos ? visibleProducts : [],
+    });
 
     useEffect(() => {
       const target = loadMoreRef.current;
@@ -1123,7 +1154,7 @@ export function Catalogo2() {
           </button>
         </div>
 
-        <div className="catalogo2-search">
+        <div className="catalogo2-search" data-clarity-mask="true">
           <span className="catalogo2-search-icon">⌕</span>
 
           <input
@@ -1155,7 +1186,7 @@ export function Catalogo2() {
             <button
               type="button"
               className="catalogo2-login-btn"
-              onClick={() => navigate('/login', { state: { from: '/catalogo' } })}
+                onClick={() => navigate(LOGIN_FROM_CATALOG, { state: { from: '/catalogo' } })}
             >
               Entrar
             </button>
@@ -1327,6 +1358,7 @@ export function Catalogo2() {
                 type="text"
                 className="catalogo2-filter-input"
                 placeholder="Veículo ou aplicação"
+                data-clarity-mask="true"
                 value={applicationSearch}
                 onChange={(e) => setApplicationSearch(e.target.value)}
               />
@@ -1340,7 +1372,8 @@ export function Catalogo2() {
               <input
                 type="text"
                 className="catalogo2-filter-input"
-                placeholder="Código Ori"
+                  placeholder="Código Ori"
+                  data-clarity-mask="true"
                 value={codeOriSearch}
                 onChange={(e) => setCodeOriSearch(e.target.value)}
               />
@@ -1348,7 +1381,8 @@ export function Catalogo2() {
               <input
                 type="text"
                 className="catalogo2-filter-input"
-                placeholder="Código original"
+                  placeholder="Código original"
+                  data-clarity-mask="true"
                 value={originalSearch}
                 onChange={(e) => setOriginalSearch(e.target.value)}
               />
@@ -1356,7 +1390,8 @@ export function Catalogo2() {
               <input
                 type="text"
                 className="catalogo2-filter-input"
-                placeholder="Código de conversão"
+                  placeholder="Código de conversão"
+                  data-clarity-mask="true"
                 value={conversionSearch}
                 onChange={(e) => setConversionSearch(e.target.value)}
               />
@@ -1364,7 +1399,8 @@ export function Catalogo2() {
               <input
                 type="text"
                 className="catalogo2-filter-input"
-                placeholder="Código de barras"
+                  placeholder="Código de barras"
+                  data-clarity-mask="true"
                 value={barcodeSearch}
                 onChange={(e) => setBarcodeSearch(e.target.value)}
               />
@@ -1461,6 +1497,7 @@ export function Catalogo2() {
                     key={`${p.id}-${p.displayBrand || p.marca || 'sem-marca'}`}
                     onClick={() => {
                         setDetailProduct(p);
+                        analytics.track('view_item', { items: [String(p.codigo)] });
                         setActivePhoto(
                         p.galeria?.[0]?.gde ||
                         p.foto_local_gde ||
@@ -1479,6 +1516,7 @@ export function Catalogo2() {
                         {p.foto_local ? (
                         <img
                             src={p.foto_local}
+                        data-clarity-mask="true"
                             alt={p.descricao || ''}
                             loading="lazy"
                         />
@@ -1552,6 +1590,7 @@ export function Catalogo2() {
             {activePhoto ? (
               <img
                 src={activePhoto}
+                data-clarity-mask="true"
                 alt={detailProduct.descricao || ''}
               />
             ) : (
@@ -1572,7 +1611,7 @@ export function Catalogo2() {
                   }`}
                   onClick={() => setActivePhoto(g.gde)}
                 >
-                  <img src={g.peq || g.gde} alt="" />
+                  <img src={g.peq || g.gde} alt="" data-clarity-mask="true" />
                 </button>
               ))}
             </div>
@@ -1695,7 +1734,8 @@ export function Catalogo2() {
     </button>
 
     <img
-      src={activePhoto}
+              src={activePhoto}
+              data-clarity-mask="true"
       alt={detailProduct?.descricao || ''}
       onClick={(e) => e.stopPropagation()}
     />

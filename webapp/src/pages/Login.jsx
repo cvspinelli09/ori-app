@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { analytics } from '../lib/analytics';
 import '../styles/login.css';
 
 const PENDING_SELECTION_KEY = 'catalogo2_pending_selection';
@@ -13,20 +14,23 @@ export function Login() {
   const [otpSent, setOtpSent] = useState(false);
   const [token, setToken] = useState('');
   const [error, setError] = useState('');
+  const verifying = useRef(false);
+  const [verifyingOtp, setVerifyingOtp] = useState(false);
 
   // Retorno pós-login: puramente navegação (React Router), não é autenticação nova. Se veio
   // de uma ação que exigiu login (ex.: Salvar seleção em /catalogo), volta pra lá assim que
   // a sessão existente ficar disponível — o consumo do que estava pendente acontece só na
   // página de destino, nunca aqui.
   useEffect(() => {
-  if (!session) return;
+  if (!session || verifyingOtp) return;
 
   const destination =
     location.state?.from ||
-      (localStorage.getItem(PENDING_SELECTION_KEY) ? '/catalogo' : '/');
+      (new URLSearchParams(location.search).get('origem') === 'catalogo' ||
+        localStorage.getItem(PENDING_SELECTION_KEY) ? '/catalogo' : '/');
 
     navigate(destination, { replace: true });
-  }, [session, location.state, navigate]);
+  }, [session, location.state, location.search, navigate, verifyingOtp]);
 
   const handleSendOtp = async (e) => {
     e.preventDefault();
@@ -38,12 +42,17 @@ export function Login() {
 
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
+    if (verifying.current) return;
     setError('');
-
-    const { error } = await verifyEmailOtp(email, token);
-
-    if (error) {
-      setError(error.message);
+    verifying.current = true;
+    setVerifyingOtp(true);
+    try {
+      const { data, error } = await verifyEmailOtp(email, token);
+      if (error) setError(error.message);
+      else if (data?.session) analytics.track('login', { method: 'email_otp' });
+    } finally {
+      verifying.current = false;
+      setVerifyingOtp(false);
     }
   };
 

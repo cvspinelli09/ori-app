@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { HeaderHome2 } from '../components/HeaderHome2';
+import { analytics } from '../lib/analytics';
 import '../styles/home2.css';
 
 const AUTOPLAY_MS = 5000;
+const trackPhoneClick = () => analytics.track('contact_clicked', { channel: 'phone' });
+const trackContactClick = () => analytics.track('contact_clicked', { channel: 'form' });
 
 const BENEFITS = [
   {
@@ -519,6 +522,7 @@ export function Home2() {
       }
 
       setContactSent(true);
+      if (data?.ok === true) analytics.track('contact_submitted', { channel: 'form' });
 
       setContact({
         nome: '',
@@ -865,7 +869,7 @@ export function Home2() {
           </div>
 
           <div className="home2-contact-grid">
-            <form className="home2-contact-form" onSubmit={handleContactSubmit}>
+            <form className="home2-contact-form" onSubmit={handleContactSubmit} data-clarity-mask="true">
               <div className="home2-contact-row">
                 <input type="text" placeholder="Nome*" value={contact.nome}onChange={(e) => setContact({ ...contact, nome: e.target.value })}required />
                 <input type="email" placeholder="E-mail*" value={contact.email}onChange={(e) => setContact({ ...contact, email: e.target.value })} required />
@@ -968,7 +972,7 @@ export function Home2() {
               CEP 03810-030
             </p>
 
-            <a href="tel:+551125425110" className="home2-location-phone">
+            <a href="tel:+551125425110" className="home2-location-phone" onClick={trackPhoneClick}>
               (11) 2542-5110
             </a>
           </div>
@@ -986,7 +990,7 @@ export function Home2() {
               CEP 03810-050
             </p>
 
-            <a href="tel:+551125460671" className="home2-location-phone">
+            <a href="tel:+551125460671" className="home2-location-phone" onClick={trackPhoneClick}>
               (11) 2546-0671
             </a>
           </div>
@@ -1011,7 +1015,7 @@ export function Home2() {
             <a href="/#top">A Ori</a>
             <a href="/#categorias">Categorias</a>
             <a href="/#destaques">Destaques</a>
-            <a href="/#contato">Contato</a>
+          <a href="/#contato" onClick={trackContactClick}>Contato</a>
           </div>
 
           <div className="home2-footer-column">
@@ -1024,18 +1028,18 @@ export function Home2() {
           <div className="home2-footer-column">
             <h3>SUPORTE</h3>
 
-            <a href="#contato">Fale conosco</a>
-            <a href="#contato">Central de atendimento</a>
+          <a href="#contato" onClick={trackContactClick}>Fale conosco</a>
+          <a href="#contato" onClick={trackContactClick}>Central de atendimento</a>
             <Link to="/politica-de-privacidade">Política de Privacidade</Link>
           </div>
 
           <div className="home2-footer-column home2-footer-contact">
             <h3>CONTATO</h3>
 
-            <a href="tel:+551125425110">(11) 2542-5110</a>
-            <a href="tel:+551125460671">(11) 2546-0671</a>
+          <a href="tel:+551125425110" onClick={trackPhoneClick}>(11) 2542-5110</a>
+          <a href="tel:+551125460671" onClick={trackPhoneClick}>(11) 2546-0671</a>
 
-            <a href="#contato">Fale com a equipe Ori</a>
+          <a href="#contato" onClick={trackContactClick}>Fale com a equipe Ori</a>
           </div>
 
         </div>
