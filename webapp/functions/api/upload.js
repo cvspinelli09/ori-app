@@ -37,7 +37,9 @@ async function requireAdmin(request, env) {
   const base = httpsBase(env.SUPABASE_URL, true);
   const headers = { apikey: apiKey, Authorization: `Bearer ${match[1]}` };
   const signal = AbortSignal.timeout(8000);
-  const user = await fetch(`${base}/auth/v1/user`, { headers, signal, redirect: 'error' });
+  // 'manual' e não 'error': o runtime do Cloudflare rejeita 'error'. Um 3xx não é seguido
+  // e cai nas verificações de status abaixo, que falham fechado.
+  const user = await fetch(`${base}/auth/v1/user`, { headers, signal, redirect: 'manual' });
   if (user.status === 401 || user.status === 403 || user.status === 400) {
     return json({ error: 'Sessão inválida.' }, 401);
   }
@@ -49,7 +51,7 @@ async function requireAdmin(request, env) {
     headers: { ...headers, 'Content-Type': 'application/json', 'Content-Profile': 'public' },
     body: '{}',
     signal,
-    redirect: 'error',
+    redirect: 'manual',
   });
   if (access.status === 401 || access.status === 403) {
     return json({ error: 'Só administradores ativos podem fazer isso.' }, 403);

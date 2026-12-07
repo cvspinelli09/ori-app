@@ -77,6 +77,21 @@ test('RPC outage and service keys fail closed', async (t) => {
   }
 });
 
+test('a redirect from authentication or authorization fails closed', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  for (const [label, options, expectedCalls] of [
+    ['authentication', { authStatus: 302 }, 1],
+    ['authorization', { rpcStatus: 302 }, 2],
+  ]) {
+    await t.test(label, async (subtest) => {
+      const { result, calls, files } = await upload(subtest, requestFor(), options);
+      assert.equal(result.status, 503);
+      assert.equal(calls.length, expectedCalls);
+      assert.equal(files.length, 0);
+    });
+  }
+});
+
 test('active admin can upload in every reviewed folder with canonical metadata', async (t) => {
   const jpeg = await readFile(new URL('../../public/assets/instagram/post6.jpg', import.meta.url));
   const examples = [
@@ -101,7 +116,7 @@ test('active admin can upload in every reviewed folder with canonical metadata',
       for (const { options } of calls) {
         assert.equal(options.headers.apikey, 'sb_publishable_fixture');
         assert.equal(options.headers.Authorization, `Bearer ${session}`);
-        assert.equal(options.redirect, 'error');
+        assert.equal(options.redirect, 'manual');
       }
       assert.equal(calls[1].options.body, '{}');
     });
