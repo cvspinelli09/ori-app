@@ -1,0 +1,38 @@
+name = "ori-intelligence-collector"
+account_id = "c02a24ff7733e72b9b31650ec516a9c0"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["fetch_redirect_error"]
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["5 4 * * *", "35 5 * * *", "20 8 * * *"]
+
+[vars]
+ANALYTICS_COLLECTION_ENABLED = "true"
+CLARITY_CRON_UTC = "5 4 * * *"
+CLOUDFLARE_CRON_UTC = "35 5 * * *"
+GA4_CRON_UTC = "20 8 * * *"
+GA4_PROPERTY_ID = "567368701"
+GA4_PROPERTY_TIME_ZONE = "America/Sao_Paulo"
+GOOGLE_SERVICE_ACCOUNT_EMAIL = "ori-analytics-reader@nexverso-ori-intelligence.iam.gserviceaccount.com"
+CLARITY_PROJECT_ID = "znxteplcid"
+CLOUDFLARE_ZONE_ID = "bdb3741b4292c3f5b4151f055db41874"
+ANALYTICS_PUBLIC_HOSTS = "ori.com.br,www.ori.com.br,catalogo.ori.com.br"
+CLARITY_WINDOW_DAYS = "1"
+CLOUDFLARE_REVISION_DAYS = "2"
+GA4_REVISION_DAYS = "3"
+ANALYTICS_RETENTION_DAYS = "400"
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = false
+head_sampling_rate = 1
+persist = true
+
