@@ -4,31 +4,42 @@ import { supabase } from '../lib/supabase';
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
   
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-    });
+    let active = true;
+    let receivedAuthEvent = false;
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setLoading(true);
+      if (!active) return;
+      receivedAuthEvent = true;
       setSession(newSession);
     });
 
-    return () => listener.subscription.unsubscribe();
+    supabase.auth.getSession().then(({ data }) => {
+      if (active && !receivedAuthEvent) setSession(data.session ?? null);
+    }, () => {
+      if (active && !receivedAuthEvent) setSession(null);
+    });
+
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
+    if (session === undefined) return;
     if (!session?.user) {
       setProfile(null);
       setLoading(false);
       return;
     }
 
+    let cancelled = false;
     setLoading(true);
 
     supabase
@@ -37,9 +48,11 @@ export function AuthProvider({ children }) {
       .eq('id', session.user.id)
       .single()
       .then(({ data }) => {
+        if (cancelled) return;
         setProfile(data);
         setLoading(false);
       });
+    return () => { cancelled = true; };
   }, [session]);
 
 
@@ -62,7 +75,8 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ session, profile, loading, signInWithGoogle, signInWithEmailOtp, verifyEmailOtp, signOut }}
+      value={{ session: session ?? null, profile, loading: session === undefined || loading,
+        signInWithGoogle, signInWithEmailOtp, verifyEmailOtp, signOut }}
     >
       {children}
     </AuthContext.Provider>
