@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {simulateCandidate} from './integrationCandidate.mjs';
+import {planCandidate} from './ga4Candidate.mjs';
+const registry=JSON.parse(readFileSync(new URL('./compiled-contracts.v1.json',import.meta.url),'utf8'));
+const day='2026-12-14', window={from:day+'T00:00:00Z',to:'2026-12-15T00:00:00Z',kind:'day',timeZone:'UTC'};
+const gate={now:100000,jwtExpires:900000,leaseExpires:1200000,providerUsed:0,storageUsed:0};
+const budget={used:0,legacyRemaining:0,clarityAvailable:2};
+const base={registry,day,window,gate,budget};
+const cf={dimensions:{clientRequestHTTPHost:'catalogo.ori.com.br',requestSource:'eyeball'},count:0,avg:{sampleInterval:1},sum:{edgeResponseBytes:0}};
+const gaReport='catalog_audience', options={closedThrough:day};
+const request=planCandidate(registry,gaReport,day,options).request;
+const ga=[{request,response:{dimensionHeaders:request.dimensions,metricHeaders:request.metrics,rowCount:1,metadata:{timeZone:'America/Sao_Paulo'},rows:[{dimensionValues:[{value:'catalogo.ori.com.br'}],metricValues:request.metrics.map(()=>({value:'0'}))}]}}];
+test('E08 Clarity diagnostic only through planner',()=>{const o=simulateCandidate({...base,source:'clarity',report:'catalog_experience',options:{dimension:'URL'},response:[{metricName:'Traffic',information:[{URL:'https://catalogo.ori.com.br/catalogo',totalSessionCount:0}]}]});assert.equal(o.state,'diagnostic_only');assert.equal(o.result.groups.Traffic[0].metrics.totalSessionCount,0);assert.equal(o.activationAuthorized,false)});
+test('E08 Cloudflare candidate through planner and finish screening',()=>{const o=simulateCandidate({...base,source:'cloudflare',report:'catalog_edge_volume',response:[cf]});assert.equal(o.state,'candidate_only');assert.equal(o.result.rows[0].metrics.requests,0);assert.equal(o.screening.activationAuthorized,false)});
+test('E08 GA4 candidate through planner and finish screening',()=>{const o=simulateCandidate({...base,source:'ga4',report:gaReport,response:ga,options});assert.equal(o.state,'candidate_only');assert.equal(o.result.rows[0].metrics.sessions,0);assert.equal(o.activationAuthorized,false)});
+test('E08 rejects mixed scope and defers exhausted budget/deadline',()=>{const p={...base,source:'cloudflare',report:'catalog_edge_volume',response:[cf]};assert.equal(simulateCandidate({...p,response:[{...cf,dimensions:{...cf.dimensions,requestSource:'earlyHintsCache'}}]}).state,'failed');assert.equal(simulateCandidate({...p,budget:{...budget,used:36}}).state,'deferred');assert.equal(simulateCandidate({...p,gate:{...gate,jwtExpires:100001}}).state,'deferred')});

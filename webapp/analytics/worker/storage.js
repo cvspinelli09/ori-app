@@ -6,6 +6,24 @@ const collectorKey = /^sb_publishable_[\w-]+$/;
 const collectorSubject = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/;
 const supabaseHost = /^[a-z0-9][a-z0-9-]*\.supabase\.co$/;
 
+// Accept only an HTTPS origin, with optional trailing slash or default port.
+// URL canonicalizes host case and :443; all other URL components are rejected
+// before parsing so normalization cannot hide paths, credentials or delimiters.
+function supabaseOrigin(value) {
+  if (typeof value !== 'string' || hasWhitespace(value) ||
+      !/^https:\/\/[a-z0-9][a-z0-9-]*\.supabase\.co(?::443)?\/?$/i.test(value)) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.port && supabaseHost.test(url.hostname) ? url.origin : null;
+  } catch { return null; }
+}
+
+function validatedOrigins(env) {
+  const actual = supabaseOrigin(env.SUPABASE_URL);
+  const expected = supabaseOrigin(env.SUPABASE_EXPECTED_ORIGIN);
+  return { actual, expected, matches: actual !== null && actual === expected };
+}
+
 function hasWhitespace(value) {
   return typeof value === 'string' && /\s/.test(value);
 }
@@ -23,6 +41,7 @@ export function storageDiagnostic(env) {
   let url;
   try { url = new URL(rawUrl); } catch { url = null; }
   const expectedOrigin = env.SUPABASE_EXPECTED_ORIGIN;
+  const origins = validatedOrigins(env);
   const result = {
     supabaseUrlPresent: typeof rawUrl === 'string' && rawUrl.length > 0,
     supabaseUrlHasWhitespace: hasWhitespace(rawUrl),
@@ -31,7 +50,9 @@ export function storageDiagnostic(env) {
     supabaseUrlOriginOnly: Boolean(url) && url.href === `${url.origin}/` && !url.port,
     supabaseHostnameValid: Boolean(url) && supabaseHost.test(url.hostname),
     expectedOriginConfigured: typeof expectedOrigin === 'string' && expectedOrigin.length > 0,
-    expectedOriginMatches: Boolean(url) && typeof expectedOrigin === 'string' && url.origin === expectedOrigin,
+    supabaseOriginValid: origins.actual !== null,
+    expectedOriginValid: origins.expected !== null,
+    expectedOriginMatches: origins.matches,
     publicKeyPresent: typeof values.gatewayKey === 'string' && values.gatewayKey.length > 0,
     publicKeyHasWhitespace: hasWhitespace(values.gatewayKey),
     publicKeyFormatValid: collectorKey.test(values.gatewayKey ?? ''),
@@ -59,12 +80,12 @@ function isCollectorToken(token, origin, subject) {
 }
 
 export function supabaseStorage(env, fetcher, trace = () => {}) {
-  let url;
-  try { url = new URL(env.SUPABASE_URL); } catch { throw new CollectionError('configuration'); }
+  const origins = validatedOrigins(env);
+  if (!origins.matches) throw new CollectionError('configuration');
+  const url = new URL(origins.actual);
   const { SUPABASE_COLLECTOR_API_KEY: gatewayKey, SUPABASE_COLLECTOR_SUBJECT: subject,
     SUPABASE_COLLECTOR_EMAIL: email, SUPABASE_COLLECTOR_PASSWORD: password } = env;
-  if (url.protocol !== 'https:' || url.href !== `${url.origin}/` || url.port ||
-      !supabaseHost.test(url.hostname) || !collectorKey.test(gatewayKey ?? '') ||
+  if (!collectorKey.test(gatewayKey ?? '') ||
       !collectorSubject.test(subject ?? '') ||
       typeof email !== 'string' || !email || typeof password !== 'string' || !password) {
     throw new CollectionError('configuration');

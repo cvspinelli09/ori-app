@@ -306,6 +306,7 @@ test('admin reader delegates authorization and distinguishes zero, missing, part
 
 const machineConfig = {
   SUPABASE_URL: 'https://fixture.supabase.co',
+  SUPABASE_EXPECTED_ORIGIN: 'https://fixture.supabase.co',
   SUPABASE_COLLECTOR_API_KEY: 'sb_publishable_fixture',
   SUPABASE_COLLECTOR_SUBJECT: '10000000-0000-4000-8000-000000000099',
   SUPABASE_COLLECTOR_EMAIL: 'fixture@example.invalid',
@@ -348,7 +349,7 @@ test('collector rejects broad keys, wrong roles or identities, and long-lived or
       () => assert.fail('unexpected fetch')), { code: 'configuration' });
   }
   for (const changes of [{ role: 'service_role' }, { role: 'authenticated' }, { sub: 'other' },
-    { iss: 'https://wrong.supabase.co/auth/v1' }, { exp: Math.floor(Date.now() / 1000) + 1800 },
+    { iss: 'https://wrong.supabase.co/auth/v1' }, { aud: 'other' }, { exp: Math.floor(Date.now() / 1000) + 1800 },
     { exp: 1 }]) {
     const storage = supabaseStorage(machineConfig, async (url) => {
       assert.match(url, /\/auth\/v1\/token/);

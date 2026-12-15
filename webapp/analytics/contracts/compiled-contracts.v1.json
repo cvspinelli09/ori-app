@@ -1,0 +1,2200 @@
+{
+  "metricDictionarySha256": "EDFD31A7AA085A5F3EC3CAFF7FB6E9CCD8B5D74C36386E45972CDDFB5C04CD14",
+  "productionActivationAuthorized": false,
+  "registrySha256": "ADC656DD3DAF21921AE90199CB4280CD58A260B90F4689FD4E5C2D8389BC1B87",
+  "reports": {
+    "clarity/catalog_engagement": {
+      "classification": "S1",
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeTime": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "totalTime": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_engagement",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_and_public_path",
+      "source": "clarity",
+      "temporalContract": "provider_rolling_window",
+      "validationMode": "candidate_shape_only"
+    },
+    "clarity/catalog_errors": {
+      "classification": "S1",
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "errorClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "scriptErrors": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_errors",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_and_public_path",
+      "source": "clarity",
+      "temporalContract": "provider_rolling_window",
+      "validationMode": "candidate_shape_only"
+    },
+    "clarity/catalog_experience": {
+      "classification": "S1",
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "averageScrollDepth": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 100,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "percent"
+        },
+        "deadClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "quickbacks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "rageClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "scriptErrors": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "sessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_experience",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_and_public_path",
+      "source": "clarity",
+      "temporalContract": "provider_rolling_window",
+      "validationMode": "candidate_shape_only"
+    },
+    "clarity/catalog_friction": {
+      "classification": "S1",
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "deadClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "excessiveScroll": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "quickbacks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "rageClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_friction",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_and_public_path",
+      "source": "clarity",
+      "temporalContract": "provider_rolling_window",
+      "validationMode": "candidate_shape_only"
+    },
+    "clarity/devices": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "Device"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "averageScrollDepth": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 100,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "percent"
+        },
+        "botSessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        },
+        "deadClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "quickbacks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "rageClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "scriptErrors": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "sessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        }
+      },
+      "readAuthorized": false,
+      "report": "devices",
+      "scopeAttested": false,
+      "scopeContract": "legacy_project_scope",
+      "source": "clarity",
+      "temporalContract": "legacy_rolling_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "clarity/overview": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "averageScrollDepth": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 100,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "percent"
+        },
+        "botSessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        },
+        "deadClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "quickbacks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "rageClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "scriptErrors": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "sessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        }
+      },
+      "readAuthorized": false,
+      "report": "overview",
+      "scopeAttested": false,
+      "scopeContract": "legacy_project_scope",
+      "source": "clarity",
+      "temporalContract": "legacy_rolling_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "clarity/pages": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "URL"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "averageScrollDepth": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 100,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "percent"
+        },
+        "botSessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        },
+        "deadClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "quickbacks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "rageClicks": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "scriptErrors": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "sessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        }
+      },
+      "readAuthorized": false,
+      "report": "pages",
+      "scopeAttested": false,
+      "scopeContract": "legacy_project_scope",
+      "source": "clarity",
+      "temporalContract": "legacy_rolling_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "clarity/project_engagement": {
+      "classification": "S2",
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeTime": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        },
+        "sessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        },
+        "totalTime": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "pending"
+        }
+      },
+      "readAuthorized": false,
+      "report": "project_engagement",
+      "scopeAttested": false,
+      "scopeContract": "mixed_project_scope",
+      "source": "clarity",
+      "temporalContract": "provider_rolling_window",
+      "validationMode": "candidate_shape_only"
+    },
+    "clarity/project_geography": {
+      "classification": "S2",
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "Country"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "sessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        }
+      },
+      "readAuthorized": false,
+      "report": "project_geography",
+      "scopeAttested": false,
+      "scopeContract": "mixed_project_scope",
+      "source": "clarity",
+      "temporalContract": "provider_rolling_window",
+      "validationMode": "candidate_shape_only"
+    },
+    "clarity/project_technology": {
+      "classification": "S2",
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "Device"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "averageScrollDepth": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 100,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "percent"
+        },
+        "sessions": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "sessions"
+        }
+      },
+      "readAuthorized": false,
+      "report": "project_technology",
+      "scopeAttested": false,
+      "scopeContract": "mixed_project_scope",
+      "source": "clarity",
+      "temporalContract": "provider_rolling_window",
+      "validationMode": "candidate_shape_only"
+    },
+    "cloudflare/cache": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "cacheStatus"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "cache",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "cloudflare/catalog_edge_cache": {
+      "classification": "S1",
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "cacheStatus"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        },
+        "responseBytes": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "bytes"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_edge_cache",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_external_request_source",
+      "source": "cloudflare",
+      "temporalContract": "utc_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "cloudflare/catalog_edge_hourly": {
+      "classification": "S1",
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "datetimeHour"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_edge_hourly",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_external_request_source",
+      "source": "cloudflare",
+      "temporalContract": "utc_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "cloudflare/catalog_edge_performance": {
+      "classification": "S1",
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "originResponseDurationMsP50": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "milliseconds"
+        },
+        "originResponseDurationMsP95": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "milliseconds"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_edge_performance",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_external_request_source",
+      "source": "cloudflare",
+      "temporalContract": "utc_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "cloudflare/catalog_edge_technology": {
+      "classification": "S1",
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "clientDeviceType",
+        "clientRequestHTTPProtocol"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_edge_technology",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_external_request_source",
+      "source": "cloudflare",
+      "temporalContract": "utc_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "cloudflare/catalog_edge_territory": {
+      "classification": "S1",
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "clientCountryName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_edge_territory",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_external_request_source",
+      "source": "cloudflare",
+      "temporalContract": "utc_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "cloudflare/catalog_edge_volume": {
+      "classification": "S1",
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        },
+        "responseBytes": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "bytes"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_edge_volume",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_external_request_source",
+      "source": "cloudflare",
+      "temporalContract": "utc_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "cloudflare/countries": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "clientCountryName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "countries",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "cloudflare/hosts": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "clientRequestHTTPHost"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "hosts",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "cloudflare/hourly": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "datetimeHour"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "hourly",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "cloudflare/paths": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "clientRequestPath"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "paths",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "cloudflare/requests": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "requests",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "cloudflare/security": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "action"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "returnedEvents": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "returned_events"
+        }
+      },
+      "readAuthorized": false,
+      "report": "security",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "cloudflare/status": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "edgeResponseStatus"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "requests": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "requests"
+        }
+      },
+      "readAuthorized": false,
+      "report": "status",
+      "scopeAttested": false,
+      "scopeContract": "legacy_zone_scope",
+      "source": "cloudflare",
+      "temporalContract": "legacy_utc_window",
+      "validationMode": "legacy_passthrough"
+    },
+    "ga4/catalog_acquisition": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "sessionDefaultChannelGroup"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "engagedSessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_acquisition",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_audience": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "engagedSessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "engagementRate": {
+          "aggregation": "recompute_from_components",
+          "integerRequired": false,
+          "maximum": 1,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "ratio"
+        },
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "newUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "screenPageViews": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "totalUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "userEngagementDuration": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "seconds"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_audience",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_contacts": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_contacts",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_engagement": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "averageSessionDuration": {
+          "aggregation": "recompute_from_components",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "seconds"
+        },
+        "bounceRate": {
+          "aggregation": "recompute_from_components",
+          "integerRequired": false,
+          "maximum": 1,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "ratio"
+        },
+        "eventsPerSession": {
+          "aggregation": "recompute_from_components",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count_per_session"
+        },
+        "screenPageViewsPerSession": {
+          "aggregation": "recompute_from_components",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count_per_session"
+        },
+        "userEngagementDuration": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "seconds"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_engagement",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_events": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_events",
+      "scopeAttested": false,
+      "scopeContract": "legacy_property_scope",
+      "source": "ga4",
+      "temporalContract": "legacy_provider_calendar",
+      "validationMode": "legacy_passthrough"
+    },
+    "ga4/catalog_events_daily": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_events_daily",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_filters": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Custom metric metadata confirmation",
+        "Observed post-registration values",
+        "Event-specific filter and metric applicability"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "customEvent:brand_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "customEvent:category_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "customEvent:line_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "customEvent:result_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_filters",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_hourly": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "hour"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_hourly",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_pages": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "pagePath"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "screenPageViews": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_pages",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_pdf": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Custom metric metadata confirmation",
+        "Observed post-registration values",
+        "Event-specific filter and metric applicability"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "customEvent:family_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "customEvent:page_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "customEvent:product_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_pdf",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_product_daily": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Validated product code",
+        "Pagination and row coverage",
+        "Enrichment after aggregation",
+        "Resolve cadence and overlapping report identity before activation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "itemId"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "itemsViewed": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "itemsViewedInList": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_product_daily",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_product_territory": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Validated product code",
+        "Pagination and row coverage",
+        "Enrichment after aggregation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "itemId",
+        "countryId"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "itemsViewed": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "itemsViewedInList": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_product_territory",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_products": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Validated product code",
+        "Pagination and row coverage",
+        "Enrichment after aggregation",
+        "Resolve cadence and overlapping report identity before activation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "itemId"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "itemsViewed": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "itemsViewedInList": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_products",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_search": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Custom metric metadata confirmation",
+        "Observed post-registration values",
+        "Event-specific filter and metric applicability"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "customEvent:field_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "customEvent:result_count": {
+          "aggregation": "pending_provider_semantics",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "pending_validation",
+          "unit": "count"
+        },
+        "eventCount": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_search",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_technology": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "deviceCategory",
+        "browser",
+        "operatingSystem"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_technology",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/catalog_territory": {
+      "classification": "S1",
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Review geographic granularity and small-cell privacy"
+      ],
+      "contractVersion": 1,
+      "dimensions": [
+        "countryId",
+        "region",
+        "city"
+      ],
+      "ingestAuthorized": false,
+      "legacy": false,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "catalog_territory",
+      "scopeAttested": false,
+      "scopeContract": "catalog_host_verified_at_provider",
+      "source": "ga4",
+      "temporalContract": "property_calendar_closed_day",
+      "validationMode": "candidate_shape_only"
+    },
+    "ga4/channels": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "sessionDefaultChannelGroup"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "engagedSessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "channels",
+      "scopeAttested": false,
+      "scopeContract": "legacy_property_scope",
+      "source": "ga4",
+      "temporalContract": "legacy_provider_calendar",
+      "validationMode": "legacy_passthrough"
+    },
+    "ga4/countries": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "countryId"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "countries",
+      "scopeAttested": false,
+      "scopeContract": "legacy_property_scope",
+      "source": "ga4",
+      "temporalContract": "legacy_provider_calendar",
+      "validationMode": "legacy_passthrough"
+    },
+    "ga4/daily": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "engagedSessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "engagementRate": {
+          "aggregation": "recompute_from_components",
+          "integerRequired": false,
+          "maximum": 1,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "ratio"
+        },
+        "newUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "screenPageViews": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "totalUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "userEngagementDuration": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "seconds"
+        }
+      },
+      "readAuthorized": false,
+      "report": "daily",
+      "scopeAttested": false,
+      "scopeContract": "legacy_property_scope",
+      "source": "ga4",
+      "temporalContract": "legacy_provider_calendar",
+      "validationMode": "legacy_passthrough"
+    },
+    "ga4/devices": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "deviceCategory"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "devices",
+      "scopeAttested": false,
+      "scopeContract": "legacy_property_scope",
+      "source": "ga4",
+      "temporalContract": "legacy_provider_calendar",
+      "validationMode": "legacy_passthrough"
+    },
+    "ga4/monthly": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "activeUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "engagedSessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "engagementRate": {
+          "aggregation": "recompute_from_components",
+          "integerRequired": false,
+          "maximum": 1,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "ratio"
+        },
+        "newUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "screenPageViews": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "sessions": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        },
+        "totalUsers": {
+          "aggregation": "non_additive",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "users"
+        },
+        "userEngagementDuration": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "seconds"
+        }
+      },
+      "readAuthorized": false,
+      "report": "monthly",
+      "scopeAttested": false,
+      "scopeContract": "legacy_property_scope",
+      "source": "ga4",
+      "temporalContract": "legacy_provider_calendar",
+      "validationMode": "legacy_passthrough"
+    },
+    "ga4/pages": {
+      "classification": "S2",
+      "conditions": [],
+      "contractVersion": 1,
+      "dimensions": [
+        "pagePath"
+      ],
+      "ingestAuthorized": false,
+      "legacy": true,
+      "maxDimensionLength": 128,
+      "maxPayloadBytes": 2000000,
+      "maxRows": 1000,
+      "metrics": {
+        "screenPageViews": {
+          "aggregation": "conditional_sum",
+          "integerRequired": false,
+          "maximum": 1000000000000000,
+          "minimum": 0,
+          "semanticStatus": "defined",
+          "unit": "count"
+        }
+      },
+      "readAuthorized": false,
+      "report": "pages",
+      "scopeAttested": false,
+      "scopeContract": "legacy_property_scope",
+      "source": "ga4",
+      "temporalContract": "legacy_provider_calendar",
+      "validationMode": "legacy_passthrough"
+    }
+  },
+  "status": "offline_candidate_contracts",
+  "version": 1
+}
