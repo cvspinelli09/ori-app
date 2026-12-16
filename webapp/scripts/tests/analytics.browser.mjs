@@ -148,16 +148,24 @@ test('mobile consent, equal actions, keyboard preferences, refusal, opt-in and r
   assert.equal(requests.length, 0);
   await page.reload();
   assert.equal(await accept.count(), 0);
+  await page.goto(`${origin}/politica-de-privacidade`);
   await page.getByRole('button', { name: 'Preferências de privacidade' }).click();
-  assert.equal(await page.locator('.ori-privacy-launcher').isVisible(), false);
+  assert.equal(await page.locator('.ori-privacy-launcher').count(), 0);
   await accept.click();
-  await page.waitForFunction(() => Boolean(window.clarity && window.oriAnalyticsLayer));
+await page.goto(origin);
+await page.waitForFunction(() => Boolean(window.clarity && window.oriAnalyticsLayer));
   assert.equal((await payloads(page)).filter(([name]) => name === 'page_view').length, 1);
+  await page.goto(`${origin}/politica-de-privacidade`);
   await page.getByRole('button', { name: 'Preferências de privacidade' }).click();
-  assert.equal(await page.locator('.ori-privacy-launcher').isVisible(), false);
-  const beforeRevoke = await marker(page);
-  await Promise.all([page.waitForEvent('load'), decline.click()]);
-  assert.notEqual(await marker(page), beforeRevoke);
+  assert.equal(await page.locator('.ori-privacy-launcher').count(), 0);
+  await decline.click();
+await page.waitForFunction(() => {
+  const consent = JSON.parse(
+    localStorage.getItem('ori_analytics_consent') || '{}'
+  );
+  return consent.choice === 'declined';
+});
+await page.goto(origin);
   assert.deepEqual(await payloads(page), []);
   assert.equal(await page.evaluate(() => typeof window.clarity), 'undefined');
   await page.reload();

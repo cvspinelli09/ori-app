@@ -1,3 +1,4 @@
+import { PrivacyPreferencesLink } from '../components/AnalyticsPrivacy';
 import '../styles/politica-privacidade.css'
 
 export default function PoliticaPrivacidade() {
@@ -142,7 +143,7 @@ export default function PoliticaPrivacidade() {
           tratar dados técnicos, como dispositivo, navegador e informações de
           conexão, para fornecer essas análises. A configuração da ORI desativa
           as opções publicitárias dessas ferramentas. Sua escolha fica registrada
-          neste navegador. Use <strong>Preferências de privacidade</strong> para
+          neste navegador. Use <PrivacyPreferencesLink /> para
           mudar a escolha ou revogar sua autorização. A revogação impede novas
           coletas por essas ferramentas neste navegador. A eliminação dos dados
           coletados anteriormente pode ser solicitada à ORI, nas condições da
