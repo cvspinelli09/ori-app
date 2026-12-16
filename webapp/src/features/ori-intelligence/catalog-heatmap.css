@@ -1,0 +1,350 @@
+
+.ori-hm-card,
+.ori-hm-drawer {
+  --hm-blue: #2865aa;
+  --hm-border: #e0e6ee;
+  --hm-text: #182235;
+  --hm-muted: #667085;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--hm-text);
+  box-sizing: border-box;
+}
+
+.ori-hm-card *,
+.ori-hm-drawer * {
+  box-sizing: border-box;
+}
+
+.ori-hm-card {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--hm-border);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.ori-hm-header,
+.ori-hm-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ori-hm-header h3,
+.ori-hm-drawer-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #182235;
+}
+
+.ori-hm-header p,
+.ori-hm-drawer-header p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: var(--hm-muted);
+}
+
+.ori-hm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 12px;
+}
+
+.ori-hm-lenses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  background: #f0f4f8;
+  border-radius: 6px;
+}
+
+.ori-hm-lenses button {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #526174;
+  padding: 7px 15px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ori-hm-lenses button.active {
+  color: var(--hm-blue);
+  background: #fff;
+  border-color: #dce4ee;
+  box-shadow: 0 1px 3px #1720330d;
+}
+
+.ori-hm-action {
+  padding: 7px 12px;
+  border: 1px solid #d7e1ed;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--hm-blue);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ori-hm-action:hover {
+  background: #edf4fc;
+}
+
+.ori-hm-device {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--hm-muted);
+}
+
+.ori-hm-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ori-hm-viewport {
+  position: relative;
+  height: 340px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--hm-border);
+  border-radius: 6px;
+  background: #f6f8fb;
+}
+
+.ori-hm-replica {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+
+.ori-hm-analysis {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 2px;
+}
+
+.ori-hm-label {
+  font-size: 11px;
+  color: var(--hm-muted);
+}
+
+.ori-hm-number {
+  display: block;
+  margin: 6px 0 16px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ori-hm-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.ori-hm-bar-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: #475467;
+}
+
+.ori-hm-bar-label strong {
+  color: #182235;
+  font-variant-numeric: tabular-nums;
+}
+
+.ori-hm-bar-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #edf1f5;
+}
+
+.ori-hm-bar-track > div {
+  height: 100%;
+  border-radius: 3px;
+  background: #438dcc;
+}
+
+.ori-hm-note {
+  margin-top: 14px;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f5;
+  color: #667085;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ori-hm-note strong {
+  color: #2865aa;
+}
+
+.ori-hm-source {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #667085;
+}
+
+.ori-hm-source strong {
+  color: #344054;
+}
+
+.ori-hm-demo-title {
+  display: block;
+  margin: 12px 0;
+  font-size: 19px;
+}
+
+.ori-hm-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #526174;
+}
+
+.ori-hm-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #edf1f5;
+  color: #778398;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Drawer ampliado */
+
+.ori-hm-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(1240px, 96vw);
+  max-width: 96vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  border: 0;
+  background: #fff;
+  box-shadow: -15px 0 60px #17203333;
+}
+
+.ori-hm-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ori-hm-drawer::backdrop {
+  background: rgba(15, 23, 42, .48);
+}
+
+.ori-hm-drawer-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hm-border);
+}
+
+.ori-hm-drawer-header h2 {
+  font-size: 20px;
+}
+
+.ori-hm-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f4f8;
+  color: #475467;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.ori-hm-drawer .ori-hm-content {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.ori-hm-drawer .ori-hm-viewport {
+  height: 100%;
+  min-height: 300px;
+}
+
+.ori-hm-drawer .ori-hm-analysis {
+  padding: 16px 8px;
+}
+
+.ori-hm-drawer .ori-hm-number {
+  font-size: 42px;
+}
+
+.ori-hm-drawer .ori-hm-bars {
+  gap: 18px;
+}
+
+.ori-hm-drawer .ori-hm-bar-label {
+  font-size: 12px;
+}
+
+.ori-hm-drawer .ori-hm-note {
+  font-size: 11px;
+}
+
+.ori-hm-card button:focus-visible,
+.ori-hm-drawer button:focus-visible,
+.ori-hm-viewport:focus-visible {
+  outline: 2px solid #2865aa;
+  outline-offset: 2px;
+}
+
+@media (max-width: 850px) {
+  .ori-hm-content,
+  .ori-hm-drawer .ori-hm-content {
+    grid-template-columns: 1fr;
+  }
+
+  .ori-hm-viewport,
+  .ori-hm-drawer .ori-hm-viewport {
+    height: 340px;
+  }
+
+  .ori-hm-drawer .ori-hm-content {
+    flex: none;
+  }
+
+  .ori-hm-drawer {
+    padding: 16px;
+  }
+
+  .ori-hm-lenses button {
+    padding: 7px 9px;
+  }
+
+  .ori-hm-source {
+    margin-top: 12px;
+  }
+}

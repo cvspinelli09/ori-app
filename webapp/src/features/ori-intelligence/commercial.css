@@ -1,0 +1,649 @@
+.dig05-commercial {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: #17283b;
+}
+
+.ori-co-kpis {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ori-co-kpi {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e0e5eb;
+  border-radius: 8px;
+  padding: 13px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ori-co-kpi > span {
+  font-size: 11px;
+  color: #526174;
+  min-height: 26px;
+}
+
+.ori-co-kpi > strong {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1;
+  color: #17283b;
+  font-variant-numeric: tabular-nums;
+}
+
+.ori-co-kpi > small {
+  font-size: 10px;
+  color: #7c8795;
+}
+
+.ori-co-kpi > small.positive {
+  color: #16835b;
+}
+
+.ori-co-kpi > small.negative {
+  color: #b84b4b;
+}
+
+.ori-co-middle {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+}
+
+.ori-co-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ori-co-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e0e5eb;
+  border-radius: 8px;
+  padding: 15px;
+  gap: 10px;
+}
+
+.ori-co-middle > .ori-co-card {
+  min-height: 300px;
+  height: clamp(300px, 37vh, 380px);
+}
+
+.ori-co-bottom > .ori-co-card {
+  min-height: 250px;
+}
+
+.ori-co-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ori-co-head h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #17283b;
+}
+
+.ori-co-head p {
+  font-size: 11px;
+  color: #667085;
+  margin: 0;
+}
+
+.ori-co-lenses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ori-co-lenses button {
+  font: inherit;
+  font-size: 10px;
+  color: #526174;
+  background: #f5f7fa;
+  border: 1px solid #e1e6ec;
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.ori-co-lenses button.active {
+  color: #2865aa;
+  background: #eaf1fa;
+  border-color: #c8d9ed;
+  font-weight: 600;
+}
+
+.ori-co-chart {
+  flex: 1;
+  min-height: 140px;
+  min-width: 0;
+}
+
+.ori-co-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ori-co-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #667085;
+}
+
+.ori-co-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.ori-co-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.ori-co-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ori-co-position {
+  color: #8491a0;
+  font-size: 10px;
+  width: 19px;
+}
+
+.ori-co-rank-content {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.ori-co-rank-content > span {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ori-co-track {
+  height: 5px;
+  background: #edf1f5;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ori-co-track > div {
+  height: 100%;
+  background: #2865aa;
+  border-radius: 3px;
+}
+
+.ori-co-rank-row > strong {
+  font-size: 12px;
+  min-width: 25px;
+  text-align: right;
+}
+
+.ori-co-rank-row > small {
+  color: #667085;
+  font-size: 10px;
+  width: 45px;
+  text-align: right;
+}
+
+.ori-co-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 0 10px;
+}
+
+.ori-co-feature > strong {
+  font-size: 29px;
+  color: #2865aa;
+  line-height: 1;
+}
+
+.ori-co-feature > span {
+  font-size: 11px;
+  color: #667085;
+}
+
+.ori-co-metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.ori-co-metric-row > span {
+  font-size: 11px;
+  color: #526174;
+}
+
+.ori-co-metric-row strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ori-co-metric-row small {
+  display: block;
+  color: #667085;
+  font-size: 10px;
+}
+
+.ori-co-document-bars {
+  display: grid;
+  gap: 17px;
+  padding: 12px 0;
+  flex: 1;
+  align-content: center;
+}
+
+.ori-co-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.ori-co-bar-label strong {
+  font-size: 14px;
+}
+
+.ori-co-document-bars .ori-co-track {
+  height: 9px;
+}
+
+.ori-co-stacked {
+  display: flex;
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.ori-co-note {
+  color: #667085;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.ori-co-source {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #edf0f4;
+  color: #8491a0;
+  font-size: 9px;
+}
+
+.ori-co-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 100px;
+  color: #8491a0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ori-co-readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+  padding: 7px 0;
+}
+
+.ori-co-readings > div {
+  display: grid;
+  gap: 5px;
+}
+
+.ori-co-readings span {
+  color: #667085;
+  font-size: 10px;
+}
+
+.ori-co-readings strong {
+  font-size: 12px;
+  color: #17283b;
+}
+
+@media (max-width: 1150px) {
+  .ori-co-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .ori-co-middle,
+  .ori-co-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .ori-co-readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ori-co-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ori-co-readings {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* C10/E05 — Layout comercial consolidado */
+
+.ori-co-middle {
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+}
+
+.ori-co-bottom {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ori-co-middle > .ori-co-card {
+  height: clamp(270px, 32vh, 320px);
+  min-height: 270px;
+}
+
+.ori-co-bottom > .ori-co-card {
+  height: clamp(220px, 26vh, 260px);
+  min-height: 220px;
+}
+
+.ori-co-card {
+  padding: 13px;
+  gap: 8px;
+}
+
+.ori-co-kpi {
+  padding: 10px 12px;
+  gap: 6px;
+}
+
+.ori-co-ranking {
+  gap: 8px;
+}
+
+.ori-co-rank-row {
+  gap: 6px;
+}
+
+.ori-co-rank-row > small {
+  width: 37px;
+}
+
+.ori-co-feature {
+  padding: 5px 0;
+}
+
+.ori-co-metric-row {
+  padding: 4px 0;
+}
+
+.ori-co-document-bars {
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.ori-co-lenses button {
+  padding: 5px 8px;
+}
+
+/* Leituras Executivas — padrão Resumo */
+
+.ori-co-readings {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  padding: 6px 0;
+}
+
+.ori-co-readings > div {
+  border-left: 2px solid #2865aa;
+  padding-left: 8px;
+  gap: 5px;
+}
+
+.ori-co-readings span {
+  color: #2865aa;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ori-co-readings strong {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Responsividade */
+
+@media (max-width: 1100px) {
+  .ori-co-middle,
+  .ori-co-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ori-co-middle > :first-child,
+  .ori-co-bottom > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 850px) {
+  .ori-co-middle,
+  .ori-co-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .ori-co-middle > .ori-co-card,
+  .ori-co-bottom > .ori-co-card {
+    height: auto;
+    min-height: 250px;
+  }
+
+  .ori-co-middle > :first-child,
+  .ori-co-bottom > :last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .ori-co-readings {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* C10/E06.1 — Refinamento visual */
+
+.ori-co-middle > .ori-co-card {
+  box-sizing: border-box;
+  height: clamp(280px, 34vh, 340px);
+  min-height: 280px;
+}
+
+.ori-co-bottom > .ori-co-card {
+  box-sizing: border-box;
+  height: clamp(250px, 30vh, 300px);
+  min-height: 250px;
+}
+
+.ori-co-chart {
+  min-height: 155px;
+}
+
+.ori-co-stacked {
+  flex-shrink: 0;
+  height: 14px;
+  margin: 4px 0 8px;
+}
+
+.ori-co-feature {
+  flex-shrink: 0;
+  padding: 8px 0;
+}
+
+.ori-co-feature > strong {
+  font-size: 32px;
+}
+
+.ori-co-metric-row {
+  flex-shrink: 0;
+  padding: 6px 0;
+}
+
+.ori-co-source {
+  flex-shrink: 0;
+}
+
+.ori-co-readings {
+  gap: 16px 18px;
+  padding: 8px 0;
+}
+
+.ori-co-readings span {
+  font-size: 10px;
+}
+
+.ori-co-readings strong {
+  font-size: 12px;
+}
+
+.ori-co-ranking {
+  gap: 10px;
+}
+
+.ori-co-rank-content > span {
+  font-size: 12px;
+}
+
+.ori-co-document-bars .ori-co-track {
+  height: 10px;
+}
+
+@media (max-width: 850px) {
+  .ori-co-middle > .ori-co-card,
+  .ori-co-bottom > .ori-co-card {
+    height: auto;
+    min-height: 280px;
+  }
+}
+
+/* C10/E06.4 — Correção interna do PC */
+
+.ori-co-bottom > .ori-co-card:nth-child(2) {
+  gap: 6px;
+}
+
+.ori-co-bottom > .ori-co-card:nth-child(2) .ori-co-feature {
+  padding: 4px 0;
+}
+
+.ori-co-bottom > .ori-co-card:nth-child(2) .ori-co-metric-row {
+  padding: 4px 0;
+}
+
+.ori-co-bottom > .ori-co-card:nth-child(2) .ori-co-stacked {
+  margin: 2px 0 4px;
+}
+
+.ori-co-bottom > .ori-co-card:nth-child(2) .ori-co-source {
+  padding-top: 5px;
+}
+
+/* C10/E06.6 — Altura da primeira linha */
+
+@media (min-width: 851px) {
+  .ori-co-middle > .ori-co-card {
+    height: clamp(300px, calc(34vh + 20px), 360px);
+    min-height: 300px;
+  }
+}
+
+/* C10/E08.2 — Leituras Executivas Comerciais */
+
+.ori-co-bottom > .ori-co-card:last-child
+.ori-co-readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  flex: 1;
+  min-height: 0;
+  gap: 12px 18px;
+  padding: 8px 0;
+  align-items: center;
+}
+
+.ori-co-readings > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  border-left: 2px solid #2865aa;
+  padding: 3px 0 3px 9px;
+}
+
+.ori-co-readings > div > span {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #2865aa;
+}
+
+.ori-co-readings > div > strong {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ori-co-readings > div > small {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+@media (max-width: 480px) {
+  .ori-co-bottom > .ori-co-card:last-child
+  .ori-co-readings {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 12px;
+  }
+}

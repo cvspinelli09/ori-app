@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {clarityAllowance,planBudget,attemptGate,deriveOffline,inspectFinishCandidate} from './orchestrationCandidate.mjs';
+const now=2000000000000;
+const req=(id,pages=1,retries=0)=>({id,pages,retries});
+test('Clarity unknown ledger denies new calls',()=>assert.equal(clarityAllowance({now,attempts:[],ledgerComplete:false}),0));
+test('Clarity eight attempts reserve three production calls',()=>assert.equal(clarityAllowance({now,attempts:Array(8).fill(now-1000),ledgerComplete:true}),0));
+test('Clarity rolling boundary and failures counted',()=>assert.equal(clarityAllowance({now,attempts:[now-86400000,now-86400001,now-1000],ledgerComplete:true}),5));
+test('GA4 reserves legacy and worst-case pagination/retries',()=>{const p=planBudget({source:'ga4',used:0,legacyRemaining:27,requests:[req('first',4,1),req('second',2,0)]});assert.deepEqual(p.accepted,[{id:'first',cost:8}]);assert.equal(p.deferred.length,1);assert.equal(p.remaining,1);assert.equal(p.activationAuthorized,false)});
+test('Cloudflare baseline and retry pressure',()=>{const p=planBudget({source:'cloudflare',used:3,legacyRemaining:17,requests:[req('first',4,1),req('second',4,1),req('third')]});assert.equal(p.accepted.length,2);assert.equal(p.remaining,0)});
+test('Clarity allowance bounds plan and duplicate ids fail',()=>{assert.equal(planBudget({source:'clarity',used:0,legacyRemaining:3,requests:[req('one')]}).accepted.length,0);assert.throws(()=>planBudget({source:'ga4',used:0,legacyRemaining:0,requests:[req('one'),req('one')]}),/INVALID_REQUEST_ID/)});
+const gate={now,jwtExpires:now+900000,leaseExpires:now+1200000,providerUsed:0,source:'ga4',storageUsed:1};
+test('JWT and lease enforce earlier deadline plus finalization reserve',()=>{assert.equal(attemptGate(gate),'allowed_in_simulation');assert.equal(attemptGate({...gate,jwtExpires:now+68000}),'deadline');assert.equal(attemptGate({...gate,leaseExpires:now+67000}),'deadline')});
+test('provider and storage budget enforced before attempt',()=>{assert.equal(attemptGate({...gate,providerUsed:36}),'provider_budget');assert.equal(attemptGate({...gate,storageUsed:9}),'storage_budget')});
+test('one response derives independent results, preserves successful sibling',()=>{const input={n:0};const result=deriveOffline(input,[{id:'a',run:r=>{r.n=7;return r.n}},{id:'b',run:()=>{throw Error('private')}},{id:'c',run:r=>r.n}]);assert.equal(input.n,0);assert.equal(result[0].result,7);assert.equal(result[1].error,'normalization_failed');assert.equal(result[2].result,0)});
+const out=(key,state='ok',rows=[{metrics:{sessions:0}}])=>({key,state,rows});
+test('finish screening preserves zero and rejects missing or duplicate outcome',()=>{assert.equal(inspectFinishCandidate([out('a'),out('b','failed',[])],['a','b']).activationAuthorized,false);assert.throws(()=>inspectFinishCandidate([out('a')],['a','b']),/GAP/);assert.throws(()=>inspectFinishCandidate([out('a'),out('a')],['a','b']),/DUPLICATE/)});
+test('finish screening enforces outcome, row, state and byte caps',()=>{const keys=Array.from({length:41},(_,i)=>String(i));assert.throws(()=>inspectFinishCandidate(keys.map(k=>out(k)),keys),/LIMIT/);assert.throws(()=>inspectFinishCandidate([out('a','ok',[])],['a']),/MISMATCH/);assert.throws(()=>inspectFinishCandidate([out('a','ok',Array(1001).fill({}))],['a']),/INVALID_OUTCOME/);assert.throws(()=>inspectFinishCandidate([out('a','ok',[{x:'x'.repeat(1500000)}])],['a']),/PAYLOAD/)});

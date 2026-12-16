@@ -1,0 +1,345 @@
+.dig05-products {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dig05-products .dig05-mid,
+.dig05-products .dig05-bottom {
+  margin: 0;
+}
+
+.dig05-products .dig05-kpis {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prod-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 104px;
+  gap: 8px;
+}
+
+.prod-kpi-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.prod-kpi > strong {
+  font-size: 26px;
+  color: #10243e;
+  font-weight: 700;
+}
+
+.prod-kpi > small {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.prod-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.prod-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.prod-header small {
+  color: #64748b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.prod-trend,
+.prod-rank-card,
+.prod-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.prod-lenses {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.prod-lenses button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.prod-lenses button.active {
+  background: #e8f1fb;
+  border-color: #cddff3;
+  color: #245e9d;
+  font-weight: 600;
+}
+
+.prod-chart {
+  flex: 1;
+  min-height: 180px;
+  min-width: 0;
+}
+
+.prod-ranking {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.prod-rank-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 35% 30px;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  font-size: 11px;
+}
+
+.prod-rank-row.with-image {
+  grid-template-columns:
+    34px minmax(0, 1fr) 32% 30px;
+  min-height: 34px;
+}
+
+.prod-thumb {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #e5eaf0;
+  border-radius: 4px;
+}
+
+.prod-rank-label {
+  min-width: 0;
+}
+
+.prod-rank-label strong,
+.prod-rank-label small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prod-rank-label strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.prod-rank-label small {
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+.prod-rank-row b {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.prod-bar {
+  height: 6px;
+  border-radius: 8px;
+  background: #e7edf4;
+  overflow: hidden;
+}
+
+.prod-bar i {
+  display: block;
+  height: 100%;
+  background: #3275b5;
+  border-radius: 8px;
+}
+
+.prod-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 10px;
+}
+
+.prod-pagination button {
+  border: 1px solid #dce4ee;
+  background: #fff;
+  border-radius: 4px;
+  color: #2868b4;
+  cursor: pointer;
+}
+
+.prod-pagination button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.prod-empty {
+  color: #64748b;
+  font-size: 11px;
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.prod-headlines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+
+.prod-headlines > div {
+  border-left: 2px solid #3275b5;
+  padding-left: 8px;
+  min-width: 0;
+}
+
+.prod-headlines small {
+  display: block;
+  color: #2868b4;
+  font-size: 9px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.prod-headlines strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.prod-link {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2868b4;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.prod-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, .3);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.prod-drawer {
+  width: min(480px, 100vw);
+  height: 100%;
+  overflow: auto;
+  background: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: -8px 0 30px #0002;
+}
+
+.prod-drawer p {
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (min-width: 1101px) {
+  .dig05-products .dig05-mid > article {
+    height: clamp(290px, 36vh, 370px);
+  }
+
+  .dig05-products .dig05-bottom > article {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dig05-products .dig05-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dig05-products .dig05-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dig05-products .prod-ranking {
+  gap: 5px;
+}
+
+.dig05-products .prod-rank-row {
+  min-height: 19px;
+}
+
+.dig05-products .prod-rank-row.with-image {
+  min-height: 35px;
+}
+
+.dig05-products .prod-thumb {
+  width: 28px;
+  height: 28px;
+}
+@media (min-width: 1101px) {
+  .dig05-products .dig05-bottom > article {
+    height: clamp(240px, 30vh, 280px);
+    min-height: 240px;
+  }
+}
+
+.dig05-products .dig05-bottom .prod-ranking {
+  gap: 4px;
+}
+
+.dig05-products .dig05-bottom .prod-rank-row {
+  min-height: 19px;
+}
+
+.dig05-products .prod-headlines {
+  row-gap: 18px;
+}
+/* Integração dos drawers */
+
+.dig05-products .prod-rank-card {
+  position: relative;
+}
+
+.dig05-products .prod-rank-card .ori-rd-trigger {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+}
+
+.dig05-products .prod-rank-card .prod-ranking {
+  padding-bottom: 5px;
+}
+
+.dig05-products .prod-rank-card .prod-pagination {
+  min-height: 18px;
+}

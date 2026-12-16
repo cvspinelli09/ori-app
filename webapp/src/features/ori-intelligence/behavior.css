@@ -1,0 +1,522 @@
+
+.dig05-behavior {
+  --bh-blue: #2865aa;
+  --bh-border: #e0e6ee;
+  --bh-muted: #667085;
+  --bh-text: #182235;
+
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--bh-text);
+}
+
+.dig05-behavior * {
+  box-sizing: border-box;
+}
+
+.ori-bh-kpis {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ori-bh-kpi {
+  min-width: 0;
+  min-height: 98px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bh-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.ori-bh-kpi-label {
+  min-height: 25px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #526174;
+}
+
+.ori-bh-kpi-value {
+  margin: 3px 0 6px;
+  font-size: clamp(22px, 1.9vw, 30px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: #182235;
+  font-variant-numeric: tabular-nums;
+}
+
+.ori-bh-kpi-delta {
+  margin-top: auto;
+  font-size: 9px;
+  color: #8290a3;
+}
+
+.ori-bh-middle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ori-bh-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ori-bh-card {
+  min-width: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bh-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.ori-bh-card-head h3 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #182235;
+}
+
+.ori-bh-card-head p {
+  margin: 5px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--bh-muted);
+}
+
+.ori-bh-chart-card {
+  height: clamp(290px, 36vh, 370px);
+}
+
+.ori-bh-lenses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0 6px;
+}
+
+.ori-bh-lenses button {
+  padding: 6px 10px;
+  border: 1px solid #e4e9f0;
+  border-radius: 5px;
+  background: #f6f8fb;
+  color: #526174;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ori-bh-lenses button.active {
+  border-color: #c8daee;
+  background: #edf4fc;
+  color: var(--bh-blue);
+}
+
+.ori-bh-chart {
+  flex: 1;
+  min-width: 0;
+  min-height: 130px;
+  margin-top: 8px;
+}
+
+.ori-bh-peak {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 30px;
+  margin: 12px 0 6px;
+  font-size: 10px;
+  color: #667085;
+}
+
+.ori-bh-peak strong {
+  font-size: 19px;
+  color: var(--bh-blue);
+}
+
+.ori-bh-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  color: #8290a3;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.ori-bh-lower-card {
+  min-height: 265px;
+}
+
+.ori-bh-ranking {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ori-bh-rank-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+}
+
+.ori-bh-rank-label > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #475467;
+}
+
+.ori-bh-rank-label small {
+  flex-shrink: 0;
+  min-width: 16px;
+  font-size: 9px;
+  color: #98a2b3;
+}
+
+.ori-bh-rank-label strong {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ori-bh-rank-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #edf1f5;
+}
+
+.ori-bh-rank-track > div {
+  height: 100%;
+  border-radius: 3px;
+  background: #438dcc;
+}
+
+.ori-bh-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 10px;
+  color: #667085;
+}
+
+.ori-bh-pagination button {
+  width: 23px;
+  height: 23px;
+  border: 1px solid #dce4ee;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--bh-blue);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ori-bh-pagination button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.ori-bh-page-total {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.ori-bh-page-total strong {
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.ori-bh-page-total span {
+  font-size: 10px;
+  color: var(--bh-muted);
+}
+
+.ori-bh-experience {
+  display: grid;
+  gap: 0;
+  margin-top: 14px;
+}
+
+.ori-bh-experience > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  border-bottom: 1px solid #edf1f5;
+  font-size: 11px;
+  color: #526174;
+}
+
+.ori-bh-experience strong {
+  color: #98a2b3;
+}
+
+.ori-bh-info {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 5px;
+  background: #f5f7fa;
+  color: #667085;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ori-bh-empty {
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  height: 100%;
+  color: #98a2b3;
+  font-size: 11px;
+  text-align: center;
+}
+
+.ori-bh-readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 22px;
+  margin-top: 16px;
+}
+
+.ori-bh-reading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ori-bh-reading > span {
+  font-size: 10px;
+  font-weight: 600;
+  color: #8290a3;
+}
+
+.ori-bh-reading > strong {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #182235;
+}
+
+.ori-bh-reading > small {
+  font-size: 10px;
+  color: var(--bh-blue);
+}
+
+.ori-bh-reading:hover > strong {
+  color: var(--bh-blue);
+}
+
+.ori-bh-reading-detail {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #dce4ee;
+  border-radius: 6px;
+  background: #f6f8fb;
+}
+
+.ori-bh-reading-detail strong {
+  font-size: 12px;
+}
+
+.ori-bh-reading-detail p {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #526174;
+}
+
+.ori-bh-reading-detail button {
+  border: 0;
+  background: transparent;
+  color: #667085;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dig05-behavior button:focus-visible {
+  outline: 2px solid #2865aa;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .ori-bh-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .ori-bh-middle,
+  .ori-bh-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .ori-bh-readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ori-bh-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ori-bh-readings {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* C10/D04 — Escala compacta do mapa principal */
+
+.ori-hm-card .ori-hm-viewport {
+  height: 340px;
+  background: #f6f8fb;
+}
+
+.ori-hm-card .ori-hm-replica {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 850px) {
+  .ori-hm-card .ori-hm-replica {
+    max-width: 100%;
+  }
+}
+
+/* C10/D04.1 — Composição vertical das lentes */
+
+@media (min-width: 1101px) {
+
+  .ori-hm-card {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr) 400px;
+    column-gap: 18px;
+    row-gap: 12px;
+    align-items: start;
+  }
+
+  .ori-hm-card .ori-hm-header {
+    grid-column: 1 / -1;
+  }
+
+  .ori-hm-card .ori-hm-toolbar {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .ori-hm-card .ori-hm-lenses {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .ori-hm-card .ori-hm-lenses button {
+    width: 100%;
+    padding: 11px 12px;
+    text-align: left;
+    border: 1px solid #e4e9f0;
+    background: #f6f8fb;
+    border-radius: 5px;
+  }
+
+  .ori-hm-card .ori-hm-lenses button.active {
+    background: #edf4fc;
+    border-color: #c8daee;
+    color: #2865aa;
+    box-shadow: none;
+  }
+
+  .ori-hm-card .ori-hm-device {
+    margin: 4px 0 0;
+    text-align: left;
+  }
+
+  .ori-hm-card .ori-hm-content {
+    display: contents;
+  }
+
+  .ori-hm-card .ori-hm-viewport {
+    grid-column: 2;
+    grid-row: 2;
+    height: 340px;
+    min-width: 0;
+  }
+
+  .ori-hm-card .ori-hm-replica {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .ori-hm-card .ori-hm-analysis {
+    grid-column: 3;
+    grid-row: 2;
+    min-height: 340px;
+    padding: 0 8px 0 12px;
+    }
+
+  .ori-hm-card .ori-hm-footer {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+/* C10/D05.3 — CTA dos rankings no cabeçalho */
+
+.ori-bh-lower-card {
+  position: relative;
+}
+
+.ori-bh-lower-card .ori-rd-trigger {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  bottom: auto;
+  left: auto;
+  margin: 0;
+  font-size: 11px;
+}
+
+.ori-bh-lower-card:has(.ori-rd-trigger) .ori-bh-card-head {
+  padding-right: 150px;
+}

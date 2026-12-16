@@ -1,0 +1,289 @@
+/* ORI Intelligence — Audiência */
+
+.dig05-audience {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dig05-audience .dig05-mid,
+.dig05-audience .dig05-bottom {
+  margin: 0;
+}
+
+.aud-chart {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.aud-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0;
+  font-size: 10px;
+  color: #475569;
+}
+
+.aud-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aud-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.aud-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 10px;
+}
+
+.aud-rank-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 40% 30px;
+  align-items: center;
+  gap: 10px;
+  min-height: 19px;
+  font-size: 11px;
+}
+
+.aud-rank-row > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aud-rank-row b {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.aud-geography {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+}
+
+.aud-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aud-country-list {
+  min-width: 0;
+  padding-right: 6px;
+}
+
+.aud-country-list > strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aud-country-list .aud-ranking {
+  gap: 4px;
+}
+
+.aud-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 10px;
+}
+
+.aud-pagination button {
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background: white;
+  padding: 0 7px;
+  cursor: pointer;
+}
+
+.aud-pagination button:disabled {
+  opacity: .35;
+}
+
+.aud-geo-wrapper {
+  position: relative;
+  min-width: 0;
+}
+
+.aud-world-return {
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  border: 0;
+  background: transparent;
+  color: #2866a3;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.aud-editorial {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.aud-story {
+  border-left: 2px solid #3275b5;
+  padding-left: 8px;
+}
+
+.aud-story small {
+  color: #326b9e;
+}
+
+.aud-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #2866a3;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.aud-editorial-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.aud-note {
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.aud-empty {
+  color: #64748b;
+  font-size: 11px;
+  padding: 18px 0;
+  text-align: center;
+}
+
+.aud-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, .3);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.aud-dialog {
+  width: min(480px, 100vw);
+  height: 100%;
+  background: #fff;
+  padding: 24px;
+  overflow-y: auto;
+  box-shadow: -8px 0 32px #0002;
+}
+
+.aud-dialog-story {
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.aud-dialog-story small {
+  color: #326b9e;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.aud-dialog-story h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 6px 0;
+}
+/* Audiência — ampliação da área analítica */
+
+@media (min-width: 1101px) {
+  .dig05-audience .dig05-trend,
+  .dig05-audience .dig05-geo {
+    height: clamp(290px, 36vh, 370px);
+  }
+}
+/* DG — Mapa-múndi */
+
+.aud-geography {
+  grid-template-columns:
+    68px minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.aud-vertical {
+  justify-content: center;
+}
+
+.aud-world-map {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.aud-world-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.aud-map-caption {
+  font-size: 9px;
+  color: #64748b;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.aud-map-interactive {
+  cursor: pointer;
+}
+
+.aud-map-interactive:hover,
+.aud-map-interactive:focus-visible {
+  stroke: #173e68;
+  stroke-width: 1.5;
+  outline: none;
+}
+
+.aud-country-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  padding-right: 0;
+}
+
+.aud-country-list .aud-rank-row {
+  grid-template-columns:
+    minmax(0, 1fr) 34% 24px;
+  gap: 6px;
+}
+
+.aud-country-list .aud-ranking {
+  gap: 5px;
+}

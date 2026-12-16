@@ -1,0 +1,1247 @@
+{
+  "registryVersion": 1,
+  "stage": "DIG04_E03_A",
+  "status": "candidate_contracts_only",
+  "application": "ori_catalog",
+  "productionActivationAuthorized": false,
+  "hubImplementationAuthorized": false,
+  "rules": {
+    "defaultDeny": true,
+    "classificationAuthority": "database",
+    "registrationDoesNotAuthorizeIngestion": true,
+    "registrationDoesNotAuthorizeRead": true,
+    "historicalSemanticsImmutable": true,
+    "uniqueUsersNonAdditive": true,
+    "ratiosNonAdditive": true,
+    "percentilesNonAdditive": true,
+    "overlappingWindowsNonAdditive": true,
+    "unknownBotCategoryDoesNotMeanHuman": true,
+    "providerPolicyActionDoesNotMeanAttack": true
+  },
+  "reports": [
+    {
+      "source": "ga4",
+      "report": "daily",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "activeUsers",
+        "totalUsers",
+        "newUsers",
+        "sessions",
+        "engagedSessions",
+        "engagementRate",
+        "screenPageViews",
+        "userEngagementDuration"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_property_scope",
+      "temporalContract": "legacy_provider_calendar",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "ga4",
+      "report": "monthly",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "activeUsers",
+        "totalUsers",
+        "newUsers",
+        "sessions",
+        "engagedSessions",
+        "engagementRate",
+        "screenPageViews",
+        "userEngagementDuration"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_property_scope",
+      "temporalContract": "legacy_provider_calendar",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "ga4",
+      "report": "countries",
+      "contractVersion": 1,
+      "dimensions": [
+        "countryId"
+      ],
+      "metrics": [
+        "sessions",
+        "activeUsers"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_property_scope",
+      "temporalContract": "legacy_provider_calendar",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "ga4",
+      "report": "devices",
+      "contractVersion": 1,
+      "dimensions": [
+        "deviceCategory"
+      ],
+      "metrics": [
+        "sessions",
+        "activeUsers"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_property_scope",
+      "temporalContract": "legacy_provider_calendar",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "ga4",
+      "report": "channels",
+      "contractVersion": 1,
+      "dimensions": [
+        "sessionDefaultChannelGroup"
+      ],
+      "metrics": [
+        "sessions",
+        "engagedSessions"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_property_scope",
+      "temporalContract": "legacy_provider_calendar",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "ga4",
+      "report": "pages",
+      "contractVersion": 1,
+      "dimensions": [
+        "pagePath"
+      ],
+      "metrics": [
+        "screenPageViews"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_property_scope",
+      "temporalContract": "legacy_provider_calendar",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_events",
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "metrics": [
+        "eventCount"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_property_scope",
+      "temporalContract": "legacy_provider_calendar",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "clarity",
+      "report": "overview",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "sessions",
+        "botSessions",
+        "averageScrollDepth",
+        "deadClicks",
+        "rageClicks",
+        "quickbacks",
+        "scriptErrors"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_project_scope",
+      "temporalContract": "legacy_rolling_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "clarity",
+      "report": "devices",
+      "contractVersion": 1,
+      "dimensions": [
+        "Device"
+      ],
+      "metrics": [
+        "sessions",
+        "botSessions",
+        "averageScrollDepth",
+        "deadClicks",
+        "rageClicks",
+        "quickbacks",
+        "scriptErrors"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_project_scope",
+      "temporalContract": "legacy_rolling_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "clarity",
+      "report": "pages",
+      "contractVersion": 1,
+      "dimensions": [
+        "URL"
+      ],
+      "metrics": [
+        "sessions",
+        "botSessions",
+        "averageScrollDepth",
+        "deadClicks",
+        "rageClicks",
+        "quickbacks",
+        "scriptErrors"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_project_scope",
+      "temporalContract": "legacy_rolling_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "requests",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "hourly",
+      "contractVersion": 1,
+      "dimensions": [
+        "datetimeHour"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "hosts",
+      "contractVersion": 1,
+      "dimensions": [
+        "clientRequestHTTPHost"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "paths",
+      "contractVersion": 1,
+      "dimensions": [
+        "clientRequestPath"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "countries",
+      "contractVersion": 1,
+      "dimensions": [
+        "clientCountryName"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "status",
+      "contractVersion": 1,
+      "dimensions": [
+        "edgeResponseStatus"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "cache",
+      "contractVersion": 1,
+      "dimensions": [
+        "cacheStatus"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "cloudflare",
+      "report": "security",
+      "contractVersion": 1,
+      "dimensions": [
+        "action"
+      ],
+      "metrics": [
+        "returnedEvents"
+      ],
+      "classification": "S2",
+      "domain": "legacy",
+      "scopeContract": "legacy_zone_scope",
+      "temporalContract": "legacy_utc_window",
+      "status": "legacy",
+      "legacyIngest": true,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": []
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_audience",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "activeUsers",
+        "totalUsers",
+        "newUsers",
+        "sessions",
+        "engagedSessions",
+        "engagementRate",
+        "screenPageViews",
+        "userEngagementDuration",
+        "eventCount"
+      ],
+      "classification": "S1",
+      "domain": "audience",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_territory",
+      "contractVersion": 1,
+      "dimensions": [
+        "countryId",
+        "region",
+        "city"
+      ],
+      "metrics": [
+        "sessions",
+        "activeUsers"
+      ],
+      "classification": "S1",
+      "domain": "territory",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Review geographic granularity and small-cell privacy"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_technology",
+      "contractVersion": 1,
+      "dimensions": [
+        "deviceCategory",
+        "browser",
+        "operatingSystem"
+      ],
+      "metrics": [
+        "sessions",
+        "activeUsers"
+      ],
+      "classification": "S1",
+      "domain": "technology",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_acquisition",
+      "contractVersion": 1,
+      "dimensions": [
+        "sessionDefaultChannelGroup"
+      ],
+      "metrics": [
+        "sessions",
+        "engagedSessions"
+      ],
+      "classification": "S1",
+      "domain": "acquisition",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_engagement",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "averageSessionDuration",
+        "bounceRate",
+        "eventsPerSession",
+        "screenPageViewsPerSession",
+        "userEngagementDuration"
+      ],
+      "classification": "S1",
+      "domain": "engagement",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_pages",
+      "contractVersion": 1,
+      "dimensions": [
+        "pagePath"
+      ],
+      "metrics": [
+        "screenPageViews"
+      ],
+      "classification": "S1",
+      "domain": "navigation",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_products",
+      "contractVersion": 1,
+      "dimensions": [
+        "itemId"
+      ],
+      "metrics": [
+        "itemsViewed",
+        "itemsViewedInList"
+      ],
+      "classification": "S1",
+      "domain": "products",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Validated product code",
+        "Pagination and row coverage",
+        "Enrichment after aggregation",
+        "Resolve cadence and overlapping report identity before activation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_product_territory",
+      "contractVersion": 1,
+      "dimensions": [
+        "itemId",
+        "countryId"
+      ],
+      "metrics": [
+        "itemsViewed",
+        "itemsViewedInList"
+      ],
+      "classification": "S1",
+      "domain": "products",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Validated product code",
+        "Pagination and row coverage",
+        "Enrichment after aggregation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_product_daily",
+      "contractVersion": 1,
+      "dimensions": [
+        "itemId"
+      ],
+      "metrics": [
+        "itemsViewed",
+        "itemsViewedInList"
+      ],
+      "classification": "S1",
+      "domain": "products",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Validated product code",
+        "Pagination and row coverage",
+        "Enrichment after aggregation",
+        "Resolve cadence and overlapping report identity before activation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_events_daily",
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "metrics": [
+        "eventCount"
+      ],
+      "classification": "S1",
+      "domain": "events",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_search",
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "metrics": [
+        "eventCount",
+        "customEvent:result_count",
+        "customEvent:field_count"
+      ],
+      "classification": "S1",
+      "domain": "search",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Custom metric metadata confirmation",
+        "Observed post-registration values",
+        "Event-specific filter and metric applicability"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_filters",
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "metrics": [
+        "eventCount",
+        "customEvent:category_count",
+        "customEvent:line_count",
+        "customEvent:brand_count",
+        "customEvent:result_count"
+      ],
+      "classification": "S1",
+      "domain": "filters",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Custom metric metadata confirmation",
+        "Observed post-registration values",
+        "Event-specific filter and metric applicability"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_pdf",
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "metrics": [
+        "eventCount",
+        "customEvent:product_count",
+        "customEvent:family_count",
+        "customEvent:page_count"
+      ],
+      "classification": "S1",
+      "domain": "pdf",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation",
+        "Custom metric metadata confirmation",
+        "Observed post-registration values",
+        "Event-specific filter and metric applicability"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_contacts",
+      "contractVersion": 1,
+      "dimensions": [
+        "eventName"
+      ],
+      "metrics": [
+        "eventCount"
+      ],
+      "classification": "S1",
+      "domain": "contacts",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "ga4",
+      "report": "catalog_hourly",
+      "contractVersion": 1,
+      "dimensions": [
+        "hour"
+      ],
+      "metrics": [
+        "sessions",
+        "eventCount"
+      ],
+      "classification": "S1",
+      "domain": "temporal_behavior",
+      "scopeContract": "catalog_host_verified_at_provider",
+      "temporalContract": "property_calendar_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Exact catalog host filter",
+        "Provider checkCompatibility",
+        "Privacy-safe dimensions",
+        "No historical scope reinterpretation"
+      ]
+    },
+    {
+      "source": "clarity",
+      "report": "catalog_experience",
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "metrics": [
+        "sessions",
+        "averageScrollDepth",
+        "deadClicks",
+        "rageClicks",
+        "quickbacks",
+        "scriptErrors"
+      ],
+      "classification": "S1",
+      "domain": "experience",
+      "scopeContract": "catalog_host_and_public_path",
+      "temporalContract": "provider_rolling_window",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ]
+    },
+    {
+      "source": "clarity",
+      "report": "catalog_engagement",
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "metrics": [
+        "activeTime",
+        "totalTime"
+      ],
+      "classification": "S1",
+      "domain": "engagement",
+      "scopeContract": "catalog_host_and_public_path",
+      "temporalContract": "provider_rolling_window",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ]
+    },
+    {
+      "source": "clarity",
+      "report": "catalog_errors",
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "metrics": [
+        "scriptErrors",
+        "errorClicks"
+      ],
+      "classification": "S1",
+      "domain": "experience",
+      "scopeContract": "catalog_host_and_public_path",
+      "temporalContract": "provider_rolling_window",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ]
+    },
+    {
+      "source": "clarity",
+      "report": "catalog_friction",
+      "contractVersion": 1,
+      "dimensions": [
+        "Host",
+        "Path"
+      ],
+      "metrics": [
+        "deadClicks",
+        "rageClicks",
+        "quickbacks",
+        "excessiveScroll"
+      ],
+      "classification": "S1",
+      "domain": "experience",
+      "scopeContract": "catalog_host_and_public_path",
+      "temporalContract": "provider_rolling_window",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ]
+    },
+    {
+      "source": "clarity",
+      "report": "project_technology",
+      "contractVersion": 1,
+      "dimensions": [
+        "Device"
+      ],
+      "metrics": [
+        "sessions",
+        "averageScrollDepth"
+      ],
+      "classification": "S2",
+      "domain": "technology",
+      "scopeContract": "mixed_project_scope",
+      "temporalContract": "provider_rolling_window",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ]
+    },
+    {
+      "source": "clarity",
+      "report": "project_geography",
+      "contractVersion": 1,
+      "dimensions": [
+        "Country"
+      ],
+      "metrics": [
+        "sessions"
+      ],
+      "classification": "S2",
+      "domain": "territory",
+      "scopeContract": "mixed_project_scope",
+      "temporalContract": "provider_rolling_window",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ]
+    },
+    {
+      "source": "clarity",
+      "report": "project_engagement",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "activeTime",
+        "totalTime",
+        "sessions"
+      ],
+      "classification": "S2",
+      "domain": "engagement",
+      "scopeContract": "mixed_project_scope",
+      "temporalContract": "provider_rolling_window",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate provider metric units",
+        "Validate normalized response shape",
+        "No additive inference across overlapping windows",
+        "Reject residual canonical URL collisions",
+        "Reuse provider response where equivalent",
+        "No additional quota reservation for derived reports"
+      ]
+    },
+    {
+      "source": "cloudflare",
+      "report": "catalog_edge_volume",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "requests",
+        "responseBytes"
+      ],
+      "classification": "S1",
+      "domain": "delivery",
+      "scopeContract": "catalog_host_external_request_source",
+      "temporalContract": "utc_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ]
+    },
+    {
+      "source": "cloudflare",
+      "report": "catalog_edge_territory",
+      "contractVersion": 1,
+      "dimensions": [
+        "clientCountryName"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S1",
+      "domain": "territory",
+      "scopeContract": "catalog_host_external_request_source",
+      "temporalContract": "utc_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ]
+    },
+    {
+      "source": "cloudflare",
+      "report": "catalog_edge_hourly",
+      "contractVersion": 1,
+      "dimensions": [
+        "datetimeHour"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S1",
+      "domain": "temporal_behavior",
+      "scopeContract": "catalog_host_external_request_source",
+      "temporalContract": "utc_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ]
+    },
+    {
+      "source": "cloudflare",
+      "report": "catalog_edge_cache",
+      "contractVersion": 1,
+      "dimensions": [
+        "cacheStatus"
+      ],
+      "metrics": [
+        "requests",
+        "responseBytes"
+      ],
+      "classification": "S1",
+      "domain": "delivery",
+      "scopeContract": "catalog_host_external_request_source",
+      "temporalContract": "utc_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ]
+    },
+    {
+      "source": "cloudflare",
+      "report": "catalog_edge_technology",
+      "contractVersion": 1,
+      "dimensions": [
+        "clientDeviceType",
+        "clientRequestHTTPProtocol"
+      ],
+      "metrics": [
+        "requests"
+      ],
+      "classification": "S1",
+      "domain": "technology",
+      "scopeContract": "catalog_host_external_request_source",
+      "temporalContract": "utc_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ]
+    },
+    {
+      "source": "cloudflare",
+      "report": "catalog_edge_performance",
+      "contractVersion": 1,
+      "dimensions": [],
+      "metrics": [
+        "originResponseDurationMsP50",
+        "originResponseDurationMsP95"
+      ],
+      "classification": "S1",
+      "domain": "delivery",
+      "scopeContract": "catalog_host_external_request_source",
+      "temporalContract": "utc_closed_day",
+      "status": "candidate",
+      "legacyIngest": false,
+      "newIngestAuthorized": false,
+      "catalogReadAuthorized": false,
+      "hubReadAuthorized": false,
+      "conditions": [
+        "Validate actual GraphQL field mappings",
+        "Exact host filter at provider",
+        "Separate external and internal request sources",
+        "External requests do not imply human visits",
+        "Preserve adaptive sampling metadata",
+        "No percentile averaging"
+      ]
+    }
+  ]
+}

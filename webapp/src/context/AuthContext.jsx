@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
@@ -8,54 +9,100 @@ export function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  
   useEffect(() => {
-    let active = true;
-    let receivedAuthEvent = false;
+    let cancelled = false;
+    let authEventReceived = false;
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      if (!active) return;
-      receivedAuthEvent = true;
-      setSession(newSession);
-    });
+    const { data: listener } =
+      supabase.auth.onAuthStateChange((_event, newSession) => {
+        if (cancelled) return;
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (active && !receivedAuthEvent) setSession(data.session ?? null);
-    }, () => {
-      if (active && !receivedAuthEvent) setSession(null);
-    });
+        authEventReceived = true;
+
+        if (!newSession?.user?.id) {
+          setProfile(null);
+          setSession(null);
+          setLoading(false);
+          return;
+        }
+
+        setLoading(true);
+        setSession({ ...newSession });
+      });
+
+    supabase.auth.getSession()
+      .then(({ data, error }) => {
+        if (cancelled || authEventReceived) return;
+
+        setSession(error ? null : data?.session ?? null);
+
+        if (error || !data?.session) {
+          setProfile(null);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (cancelled || authEventReceived) return;
+
+        setSession(null);
+        setProfile(null);
+        setLoading(false);
+      });
 
     return () => {
-      active = false;
+      cancelled = true;
       listener.subscription.unsubscribe();
     };
   }, []);
 
   useEffect(() => {
     if (session === undefined) return;
-    if (!session?.user) {
+
+    let cancelled = false;
+
+    if (!session?.user?.id) {
       setProfile(null);
       setLoading(false);
       return;
     }
 
-    let cancelled = false;
+    const userId = session.user.id;
+
     setLoading(true);
 
-    supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', session.user.id)
-      .single()
-      .then(({ data }) => {
+    async function loadProfile() {
+      try {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', userId)
+          .single();
+
         if (cancelled) return;
+
+        if (error || data?.id !== userId) {
+          setProfile(null);
+          return;
+        }
+
         setProfile(data);
-        setLoading(false);
-      });
-    return () => { cancelled = true; };
+      } catch {
+        if (!cancelled) {
+          setProfile(null);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadProfile();
+
+    return () => {
+      cancelled = true;
+    };
   }, [session]);
-
-
 
   const signInWithGoogle = () =>
     supabase.auth.signInWithOAuth({
@@ -73,10 +120,22 @@ export function AuthProvider({ children }) {
 
   const signOut = () => supabase.auth.signOut();
 
+  const currentProfile =
+    session?.user?.id && profile?.id === session.user.id
+      ? profile
+      : null;
+
   return (
     <AuthContext.Provider
-      value={{ session: session ?? null, profile, loading: session === undefined || loading,
-        signInWithGoogle, signInWithEmailOtp, verifyEmailOtp, signOut }}
+      value={{
+        session: session ?? null,
+        profile: currentProfile,
+        loading: session === undefined || loading,
+        signInWithGoogle,
+        signInWithEmailOtp,
+        verifyEmailOtp,
+        signOut,
+      }}
     >
       {children}
     </AuthContext.Provider>
