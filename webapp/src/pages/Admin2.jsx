@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { LeadsSection } from '../components/admin2/LeadsSection';
 import { OverviewSection } from '../components/admin2/OverviewSection';
 import { FamiliesSection } from '../components/admin2/FamiliesSection';
+import OriIntelligence from '../features/ori-intelligence/OriIntelligence';
 import '../styles/admin2.css';
 
 const ADMIN2_MAX_HIGHLIGHT_CATEGORIES = 5;
@@ -96,7 +97,7 @@ const NAV_ITEMS = [
 const SECTION_META = {
   overview: {
     title: 'Visão geral',
-    subtitle: 'Acompanhe os principais dados e atividades do aplicativo.',
+    subtitle: 'Inteligência digital e acompanhamento do catálogo ORI',
   },
   products: {
     title: 'Produtos',
@@ -4322,7 +4323,7 @@ export function Admin2() {
 
         <main className="admin2-content">
           
-          {activeSection === 'overview' && <OverviewSection />}
+          {activeSection === 'overview' && <OriIntelligence />}
           
           {activeSection === 'products' && <ProductsSection />}
 

@@ -1,0 +1,201 @@
+/* ORI Intelligence — Drawer compartilhado */
+
+.ori-rd-trigger {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2868b4;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ori-rd-trigger:hover {
+  text-decoration: underline;
+}
+
+.ori-rd-trigger:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.ori-rd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 23, 42, .32);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ori-rd-panel {
+  box-sizing: border-box;
+  width: min(650px, 100vw);
+  height: 100dvh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  color: #172b42;
+  font-family: inherit;
+  box-shadow: -10px 0 35px #0002;
+}
+
+.ori-rd-panel.ori-rd-wide {
+  width: min(920px, 100vw);
+}
+
+.ori-rd-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ori-rd-header small {
+  color: #2868b4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ori-rd-header h2 {
+  margin: 8px 0;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.ori-rd-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.ori-rd-close {
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.ori-rd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 24px 10px;
+}
+
+.ori-rd-toolbar input {
+  flex: 1;
+  min-width: 160px;
+  border: 1px solid #dce4ee;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+  color: #172b42;
+}
+
+.ori-rd-toolbar button {
+  padding: 9px 12px;
+  border: 1px solid #dce4ee;
+  border-radius: 6px;
+  background: white;
+  color: #2868b4;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ori-rd-toolbar .ori-rd-print {
+  background: #2868b4;
+  color: white;
+  border-color: #2868b4;
+}
+
+.ori-rd-toolbar button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.ori-rd-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 24px 14px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.ori-rd-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 24px;
+}
+
+.ori-rd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ori-rd-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.ori-rd-table th {
+  text-align: left;
+  background: #f1f5f9;
+  padding: 12px 8px;
+  font-size: 11px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.ori-rd-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e8edf3;
+  vertical-align: middle;
+}
+
+.ori-rd-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.ori-rd-table img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border: 1px solid #e8edf3;
+  border-radius: 4px;
+}
+
+.ori-rd-table .ori-rd-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ori-rd-empty {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.ori-rd-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.ori-rd-panel,
+.ori-rd-panel button,
+.ori-rd-panel input,
+.ori-rd-panel table {
+  font-family: Arial, Helvetica, sans-serif;
+}

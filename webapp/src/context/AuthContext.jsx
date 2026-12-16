@@ -10,36 +10,96 @@ export function AuthProvider({ children }) {
 
   
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-    });
+    let cancelled = false;
+    let authEventReceived = false;
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setLoading(true);
-      setSession(newSession);
-    });
+    const { data: listener } =
+      supabase.auth.onAuthStateChange((_event, newSession) => {
+        if (cancelled) return;
 
-    return () => listener.subscription.unsubscribe();
+        authEventReceived = true;
+
+        if (!newSession?.user?.id) {
+          setProfile(null);
+          setSession(null);
+          setLoading(false);
+          return;
+        }
+
+        setLoading(true);
+        setSession({ ...newSession });
+      });
+
+    supabase.auth.getSession()
+      .then(({ data, error }) => {
+        if (cancelled || authEventReceived) return;
+
+        setSession(error ? null : data?.session ?? null);
+
+        if (error || !data?.session) {
+          setProfile(null);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (cancelled || authEventReceived) return;
+
+        setSession(null);
+        setProfile(null);
+        setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
-    if (!session?.user) {
+    let cancelled = false;
+
+    if (!session?.user?.id) {
       setProfile(null);
       setLoading(false);
       return;
     }
 
+    const userId = session.user.id;
+
     setLoading(true);
 
-    supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', session.user.id)
-      .single()
-      .then(({ data }) => {
+    async function loadProfile() {
+      try {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', userId)
+          .single();
+
+        if (cancelled) return;
+
+        if (error || data?.id !== userId) {
+          setProfile(null);
+          return;
+        }
+
         setProfile(data);
-        setLoading(false);
-      });
+      } catch {
+        if (!cancelled) {
+          setProfile(null);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadProfile();
+
+    return () => {
+      cancelled = true;
+    };
   }, [session]);
 
 

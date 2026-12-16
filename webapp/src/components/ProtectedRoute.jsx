@@ -14,7 +14,13 @@ export function ProtectedRoute({ roles, children }) {
     return <Navigate to="/login" replace />;
   }
 
-  if (!perfilDaSessao || profile.ativo === false) {
+  if (
+    !perfilDaSessao ||
+    profile.ativo === false ||
+    (roles?.includes('admin') &&
+      profile.role === 'admin' &&
+      profile.ativo !== true)
+  ) {
     return <Navigate to="/" replace />;
   }
 

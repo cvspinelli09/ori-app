@@ -1,0 +1,411 @@
+.dig05-shell{font-family:Arial,Helvetica,sans-serif;font-size:13px}
+.dig05-shell .admin2-nav-item:not(.is-active){cursor:default}
+.dig05-shell .admin2-nav-item:not(.is-active):hover{background:transparent}
+.dig05-shell .admin2-account strong{max-width:none}
+.dig05-sidebar-note{font-size:11px;line-height:1.45;color:#98b1ce;border-top:1px solid #ffffff20;padding:12px 8px}
+.dig05-shell .admin2-header{position:static}
+.dig05-subheader{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px;padding:0 30px;background:#fff;border-bottom:1px solid var(--admin2-border)}
+.dig05-tabs{display:flex;align-self:stretch;gap:23px;min-width:0;overflow-x:auto}
+.dig05-tabs button{font:inherit;font-weight:600;color:#626f80;white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 9px;cursor:pointer}
+.dig05-tabs button.selected{color:#2f6db5;border-bottom-color:#2f6db5}
+.dig05-tabs button:focus-visible,.dig05-period select:focus-visible{outline:2px solid #2f6db5;outline-offset:-2px}
+.dig05-period{display:flex;gap:9px;align-items:center;white-space:nowrap;color:#657386;font-size:12px}
+.dig05-period select{height:34px;font:inherit;color:#18212f;background:white;border:1px solid #dbe2ea;border-radius:8px;padding:0 9px}
+.dig05-shell .dig05-content{display:flex;flex-direction:column;gap:12px;padding:12px 30px 18px}
+.dig05-preview-notice{color:#667587;font-size:11px;line-height:15px}
+.dig05-card{min-width:0;border:1px solid #e0e5ec;border-radius:12px;background:#fff;padding:15px}
+.dig05-kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.dig05-kpi{display:flex;flex-direction:column;justify-content:space-between;min-height:98px;gap:7px;padding:12px 15px}
+.dig05-kpi-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;font-size:12px;color:#4b5b70;font-weight:600;line-height:1.25}
+.dig05-kpi-head small{flex:none;color:#8793a3;font-size:9px;font-weight:400}
+.dig05-value{font-size:28px;font-weight:700;letter-spacing:-.5px;color:#142238;line-height:1.06}
+.dig05-kpi-foot{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;font-size:10.5px;line-height:1.25;color:#758295}
+.dig05-up{color:#178057;font-weight:650}.dig05-down{color:#b64d3b;font-weight:650}
+.dig05-mid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px}
+.dig05-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dig05-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.dig05-card h2{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:#18212f}
+.dig05-muted{font-size:11.5px;color:#68798b}
+.dig05-trend,.dig05-geo{height:clamp(208px, 29vh, 315px);display:flex;flex-direction:column}
+.dig05-chart-controls{display:flex;align-items:center;gap:14px;font-size:11px;color:#62748a;flex-wrap:wrap}
+.dig05-chart-controls label{display:flex;align-items:center;gap:4px}
+.dig05-chart-controls input{accent-color:#2f6db5}
+.dig05-chart{flex:1;min-height:100px;margin-top:8px}
+.dig05-bottom .dig05-planned{min-height:clamp(128px,19vh,205px)}
+.dig05-planned{display:flex;flex-direction:column;gap:6px}
+.dig05-empty{flex:1;min-height:42px;display:grid;place-items:center;color:#9aa6b4;font-size:12px;background:#f8fafc;border:1px dashed #e1e7ef;border-radius:8px;margin-top:5px}
+.dig05-next{min-height:200px}
+.dig05-next p{color:#657386}
+.dig05-next button{padding:8px 12px;border:1px solid #dbe2ea;border-radius:6px;color:#2f6db5;background:white;cursor:pointer}
+@media(max-width:1450px){.dig05-kpi-head{flex-wrap:wrap;gap:2px}.dig05-kpi{padding:10px 12px}.dig05-tabs{gap:15px}.dig05-shell .dig05-content{padding:12px 20px}.dig05-subheader{padding:0 20px}}
+@media(max-width:1100px){.dig05-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dig05-subheader{flex-wrap:wrap;padding-bottom:8px;gap:4px}.dig05-mid,.dig05-bottom{grid-template-columns:1fr}.dig05-geo{height:210px}}
+@media(max-width:600px){.dig05-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dig05-shell .dig05-content{padding:10px}.dig05-subheader{padding:0 10px 8px}.dig05-shell .admin2-account{display:none}}
+/* DIG05-C — approved eight-column executive overview */
+.dig05-kpi-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.dig05-kpi{min-height:106px;padding:12px}
+.dig05-kpi-head{font-size:11.5px;min-height:29px;align-items:flex-start;flex-wrap:wrap;gap:2px}
+.dig05-kpi-head small{font-size:9px}
+.dig05-kpi-foot{font-size:11px}
+.dig05-mid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dig05-trend,.dig05-geo{height:clamp(285px,37vh,370px)}
+.dig05-bottom .dig05-rank-card{min-height:207px}
+.dig05-lenses{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.dig05-lenses button{font:inherit;font-size:11.5px;white-space:nowrap;cursor:pointer;border:1px solid transparent;border-radius:5px;padding:6px 9px;background:transparent;color:#586a7d}
+.dig05-lenses button.active{color:#2467ad;background:#eaf2fb;border-color:#d5e5f6;font-weight:650}
+.dig05-lenses button:focus-visible,.dig05-text-button:focus-visible,.dig05-tile:focus-visible{outline:2px solid #2667ad;outline-offset:2px}
+.dig05-chart-controls{margin-top:7px}
+.dig05-geo-toolbar{display:flex;justify-content:space-between;align-items:center}
+.dig05-geo-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-top:8px}
+.dig05-map-zone{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dig05-tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:3px;max-width:300px;width:100%;height:100%;max-height:235px;aspect-ratio:1.18}
+.dig05-tile{min-width:0;min-height:0;border:1px solid #d8e1e9;border-radius:4px;padding:0;font:inherit;font-size:10px;font-weight:bold;cursor:pointer}
+.dig05-tile.chosen{outline:2px solid #1a4b7e;outline-offset:1px;z-index:1}
+.dig05-map-caption{font-size:9px;color:#758295;text-align:center;margin-top:5px}
+.dig05-geo-rank{min-width:0;display:flex;flex-direction:column;gap:5px;padding:9px 0 0 4px}
+.dig05-geo-rank>strong{font-size:12px;margin-bottom:3px}
+.dig05-rank-row,.dig05-product-row{display:grid;grid-template-columns:minmax(32px,1fr) minmax(30px,1.25fr) minmax(22px,auto);align-items:center;gap:8px;font:inherit;font-size:11.5px;min-height:23px;color:#34465a}
+.dig05-rank-row{background:white;border:0;text-align:left;padding:2px 0;cursor:pointer}
+.dig05-rank-row:disabled{cursor:default}
+.dig05-rank-row span:first-child,.dig05-product-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dig05-rank-row b,.dig05-product-row b{text-align:right;font-weight:600}
+.dig05-bar{background:#eaf0f6;height:7px;border-radius:4px;overflow:hidden}
+.dig05-bar i{display:block;height:100%;background:#3779bb;border-radius:4px}
+.dig05-rank-card{display:flex;flex-direction:column}
+.dig05-rank-card .dig05-card-head{margin-bottom:5px}
+.dig05-list{display:grid;gap:4px;margin-top:5px}
+.dig05-product-row{grid-template-columns:minmax(85px,1.6fr) minmax(28px,1fr) minmax(22px,auto)}
+.dig05-product-row small{font-size:10px;color:#758295}
+.dig05-reps{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}
+.dig05-reps th,.dig05-reps td{padding:6px 4px;border-bottom:1px solid #edf0f4;text-align:right;white-space:nowrap}
+.dig05-reps th{font-size:10px;color:#6f7a89;font-weight:600}
+.dig05-reps td:first-child,.dig05-reps th:first-child{text-align:left}
+.dig05-headlines{display:grid;gap:10px;margin:8px 0}
+.dig05-headlines>div{border-left:2px solid #2f6db5;padding:2px 8px;display:grid;gap:4px}
+.dig05-headlines small,.dig05-drawer small{color:#2f6db5;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.dig05-headlines strong{font-size:13px;line-height:1.25;color:#23394e}
+.dig05-text-button{font:inherit;font-size:12px;color:#2467ad;background:none;border:0;padding:4px 0;cursor:pointer;font-weight:600;text-align:left}
+.dig05-read{margin-top:auto;align-self:flex-start}
+.dig05-drawer{border:0;position:fixed;inset:0 0 0 auto;margin:0;width:min(760px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;padding:0;color:#18212f;box-shadow:-8px 0 40px #18283d30}
+.dig05-drawer::backdrop{background:#142b4470}
+.dig05-drawer>header{display:flex;justify-content:space-between;align-items:flex-start;background:#f6f8fb;padding:26px;border-bottom:1px solid #e2e7ed}
+.dig05-drawer>header h2{font-size:24px;margin-top:7px}
+.dig05-drawer>header p{color:#6f7a89}
+.dig05-drawer>header button{border:0;background:transparent;font-size:28px;cursor:pointer;color:#4e6275}
+.dig05-drawer-body{padding:24px}
+.dig05-drawer-body section{padding:14px 0 20px;border-bottom:1px solid #e0e6ee}
+.dig05-drawer-body h3{font-size:19px;color:#18324a}
+.dig05-drawer-body p{color:#556779;line-height:1.65}
+@media(min-width:1451px){.dig05-kpi-head{flex-wrap:nowrap}}
+@media(max-width:1450px){.dig05-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.dig05-mid,.dig05-bottom{grid-template-columns:1fr}.dig05-geo-body{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.dig05-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dig05-geo-body{grid-template-columns:1fr}.dig05-geo{height:auto;min-height:460px}.dig05-tiles{height:210px}.dig05-reps{font-size:10px}}
+/* Layout approved locally in C. */
+@media (min-width: 1101px) {
+  .dig05-trend,
+  .dig05-geo {
+    height: clamp(245px, 33vh, 310px);
+  }
+}
+@media(min-width:1451px) and (min-height:900px){.dig05-bottom .dig05-rank-card{min-height:252px}}
+.dig05-value-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
+.dig05-spark{width:42%;max-width:80px;min-width:32px;height:28px;flex-shrink:1}
+.dig05-connect{font:inherit;font-size:11px;font-weight:600;border:0;background:none;color:#2f6db5;padding:2px 0;cursor:pointer}
+.dig05-connect:hover{text-decoration:underline}
+/* DIG-05 — Product ranking */
+
+.dig05-product-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24% 26px;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+}
+
+.dig05-product-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dig05-product-thumb {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid #e5eaf0;
+  border-radius: 5px;
+  background: #f5f7fa;
+  overflow: hidden;
+}
+
+.dig05-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.dig05-product-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dig05-product-label strong {
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dig05-product-label small {
+  display: block;
+  font-size: 10px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dig05-product-row > b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* DIG-05 — Real geographic map */
+
+.dig05-geo-body.real-map {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 54% minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.real-map .dig05-map-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dig05-brazil-map {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.dig05-brazil-map path {
+  cursor: pointer;
+  transition: fill .15s;
+}
+
+.dig05-brazil-map path:hover {
+  stroke: #173e68;
+  stroke-width: 2;
+}
+
+.real-map .dig05-map-caption {
+  flex-shrink: 0;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.real-map .dig05-geo-rank {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.real-map .dig05-rank-row {
+  min-height: 0;
+  padding-block: 2px;
+}
+
+.real-map .dig05-rank-row > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dig05-brazil-map path:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.dig05-brazil-map path:focus-visible {
+  outline: none;
+  stroke: #102e52;
+  stroke-width: 2.5;
+}
+
+.real-map .dig05-geo-rank {
+  overflow-y: auto;
+  justify-content: flex-start;
+  gap: 5px;
+  scrollbar-width: thin;
+}
+
+.real-map .dig05-rank-row {
+  flex-shrink: 0;
+  min-height: 22px;
+}
+
+.real-map .dig05-geo-rank > strong {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+  padding-bottom: 5px;
+}
+/* DT — Layout executivo em três colunas */
+
+.dig05-geo-body.real-map {
+  grid-template-columns:
+    68px minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+.dig05-geo-lenses {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dig05-geo-lenses button {
+  width: 100%;
+  padding: 6px 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.real-map .dig05-geo-rank {
+  overflow: hidden;
+  justify-content: space-evenly;
+  gap: 0;
+}
+
+.real-map .dig05-rank-row {
+  min-height: 18px;
+  padding-block: 0;
+}
+
+.real-map .dig05-geo-rank > strong {
+  position: static;
+  padding-bottom: 0;
+}
+
+.dig05-brazil-map {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+/* VG — Finalização editorial e comercial */
+
+.dig05-headlines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  align-content: start;
+}
+
+.dig05-headlines > div {
+  min-width: 0;
+  padding-left: 8px;
+}
+
+.dig05-headlines small {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.dig05-headlines strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+.dig05-reps {
+  font-size: 11px;
+}
+
+.dig05-reps th {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.dig05-reps td {
+  padding-block: 4px;
+}
+
+.dig05-product-label strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dig05-product-label small {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+@media (max-width: 700px) {
+  .dig05-headlines {
+    grid-template-columns: 1fr;
+  }
+}
+/* ORI Intelligence — integração administrativa */
+
+.admin2-content:has(> .ori-intelligence) {
+  padding: 0;
+}
+
+.ori-intelligence {
+  width: 100%;
+  min-width: 0;
+}
+
+.ori-intelligence .dig05-subheader {
+  padding-inline: 30px;
+}
+
+.ori-intelligence.dig05-shell .dig05-content {
+  padding: 12px 30px 18px;
+}
+
+@media (max-width: 1450px) {
+  .ori-intelligence .dig05-subheader {
+    padding-inline: 20px;
+  }
+
+  .ori-intelligence.dig05-shell .dig05-content {
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ori-intelligence .dig05-subheader {
+    padding: 0 10px 8px;
+  }
+
+  .ori-intelligence.dig05-shell .dig05-content {
+    padding: 10px;
+  }
+}
