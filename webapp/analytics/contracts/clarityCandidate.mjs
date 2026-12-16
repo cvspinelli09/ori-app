@@ -26,7 +26,7 @@ export function normalizeClarity(input, dimension){
   if(!Array.isArray(rows)||rows.length>1000){result.missingGroups.push(name);continue;}
   const accepted=new Map(), collisions=new Set();
   for(const row of rows){
-   const dims=dimension==='URL'?catalogUrl(row?.URL):device(row?.Device);
+   const dims=dimension==='URL'?catalogUrl(row?.URL!==undefined&&row?.Url!==undefined&&row.URL!==row.Url?null:(row?.URL??row?.Url)):device(row?.Device);
    if(!dims){result.rejectedRows++;continue;}
    const key=JSON.stringify(dims);
    if(accepted.has(key)||collisions.has(key)){accepted.delete(key);collisions.add(key);result.duplicateRows++;continue;}

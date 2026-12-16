@@ -33,7 +33,7 @@ export function normalizeClarity(response, report, window, hosts) {
       const raw = dimensions[0] === 'URL' ? (entry?.Url ?? entry?.URL) :
         dimensions[0] === 'Device' && typeof entry?.Device === 'string' ? entry.Device.toLowerCase() : null;
       const key = dimensions[0] === 'URL' ? publicUrlPath(raw, hosts) :
-        dimensions[0] === 'Device' ? (devices.has(raw) ? raw : null) : '';
+        dimensions[0] === 'Device' ? (raw === 'pc' ? 'desktop' : devices.has(raw) ? raw : null) : '';
       if (key === null) { discardedRows++; continue; }
       if (seen.has(key)) throw new CollectionError('invalid_response');
       seen.add(key);
