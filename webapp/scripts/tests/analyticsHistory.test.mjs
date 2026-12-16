@@ -454,9 +454,23 @@ test('GATE 6.06/L: exception class is allowlisted and never carries message or s
 });
 
 test('GATE 6.06/L: every collector wrangler config enables fetch_redirect_error and keeps the pinned date', async () => {
-  for (const name of ['wrangler.toml', 'wrangler.initial.toml', 'wrangler.diagnostic.toml',
-    'wrangler.cloudflare-supervised.toml', 'wrangler.cloudflare-validation.toml']) {
-    const toml = await readFile(new URL(`../../analytics/${name}`, import.meta.url), 'utf8');
+  const { readdir } = await import('node:fs/promises');
+  const directory = new URL('../../analytics/', import.meta.url);
+
+  const names = await readdir(directory);
+
+  const configs = names
+    .filter(name => /^wrangler(?:\..+)?\.toml$/.test(name))
+    .sort();
+
+  assert.ok(
+    configs.includes('wrangler.toml'),
+    'Permanent collector configuration is required'
+  );
+
+  for (const name of configs) {
+    const toml = await readFile(new URL(name, directory), 'utf8');
+
     assert.match(toml, /^compatibility_date = "2026-11-01"/m, name);
     assert.match(toml, /^compatibility_flags = \["fetch_redirect_error"\]/m, name);
   }

@@ -1,14 +1,14 @@
+
 import { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  
   useEffect(() => {
     let cancelled = false;
     let authEventReceived = false;
@@ -56,6 +56,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    if (session === undefined) return;
+
     let cancelled = false;
 
     if (!session?.user?.id) {
@@ -102,8 +104,6 @@ export function AuthProvider({ children }) {
     };
   }, [session]);
 
-
-
   const signInWithGoogle = () =>
     supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -120,9 +120,22 @@ export function AuthProvider({ children }) {
 
   const signOut = () => supabase.auth.signOut();
 
+  const currentProfile =
+    session?.user?.id && profile?.id === session.user.id
+      ? profile
+      : null;
+
   return (
     <AuthContext.Provider
-      value={{ session, profile, loading, signInWithGoogle, signInWithEmailOtp, verifyEmailOtp, signOut }}
+      value={{
+        session: session ?? null,
+        profile: currentProfile,
+        loading: session === undefined || loading,
+        signInWithGoogle,
+        signInWithEmailOtp,
+        verifyEmailOtp,
+        signOut,
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -33,7 +33,7 @@ export function HeaderHome2() {
             <span>Catálogo sempre atualizado</span>
             <span>Suporte especializado</span>
           </div>
-          <div className="home2-topbar-session">
+          <div className="home2-topbar-session" data-clarity-mask="true">
             {!session ? (
               <Link to="/login">Entrar</Link>
             ) : (
@@ -85,7 +85,7 @@ export function HeaderHome2() {
           {!session ? (
             <Link to="/login">Entrar</Link>
           ) : (
-            <span className="home2-session-badge">
+            <span className="home2-session-badge" data-clarity-mask="true">
               <span>
                 {profile?.nome?.trim().split(/\s+/)[0] ||
                   session?.user?.user_metadata?.full_name?.trim().split(/\s+/)[0] ||

@@ -4,6 +4,7 @@ import { readPdfGeneration, loadPdfGeneration, waitForPdfImages, recordCatalogLe
 import { PdfFamilyPages } from '../components/PdfFamilyPages';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import { analytics } from '../lib/analytics';
 import '../styles/catalogo-pdf2.css';
 
 const LINHA_ORDER = ['Leve', 'Van', 'Pesada'];
@@ -512,6 +513,8 @@ export function CatalogoPdf2() {
               'Erro ao registrar geração de catálogo:',
               leadError
             );
+          } else {
+            analytics.track('lead_registered', { origin: 'catalogo_pdf' }, { key: generationId });
           }
         }
       }
@@ -526,12 +529,16 @@ export function CatalogoPdf2() {
     if (!pages) return;
     const controller = new AbortController();
     waitForPdfImages(pagesElRef.current, controller.signal).then(() => {
-      if (!controller.signal.aborted) { setImageStatus('ready'); setImageError(''); }
+      if (!controller.signal.aborted) {
+        setImageStatus('ready'); setImageError('');
+        analytics.track('pdf_ready', { page_count: pagesElRef.current?.querySelectorAll('.pdf-page').length },
+          { key: generationId });
+      }
     }).catch((error) => {
       if (!controller.signal.aborted) { setImageStatus('error'); setImageError(error.message || 'Falha ao preparar imagens.'); }
     });
     return () => controller.abort();
-  }, [pages, imageAttempt]);
+  }, [pages, imageAttempt, generationId]);
 
   function retryImages() {
     setImageStatus('loading'); setImageError(''); setImageAttempt((value) => value + 1);
@@ -572,7 +579,10 @@ export function CatalogoPdf2() {
   }, [pages, imageAttempt]);
 
   function handlePrint() {
-    if (imageStatus === 'ready') window.print();
+    if (imageStatus === 'ready') {
+      analytics.track('pdf_print_requested');
+      window.print();
+    }
   }
 
   if (loadError) {

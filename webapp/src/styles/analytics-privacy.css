@@ -1,0 +1,69 @@
+.ori-privacy-banner, .ori-privacy-launcher, .ori-privacy-dialog {
+  color: var(--accent-dark);
+  background: var(--surface);
+  border: 1px solid #c9d3e1;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px #071b3c24;
+  font: 0.875rem/1.45 system-ui, sans-serif;
+  text-align: left;
+}
+
+.ori-privacy-banner, .ori-privacy-launcher {
+  position: fixed;
+  z-index: 12000;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  max-width: calc(100% - 2rem);
+}
+
+.ori-privacy-banner, .ori-privacy-dialog { padding: 1.1rem; }
+.ori-privacy-banner { width: 25rem; }
+.ori-privacy-launcher { padding: 0.3rem 0.65rem; }
+.ori-privacy-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+.ori-privacy-dialog::backdrop { background: #071b3c70; }
+.ori-privacy-banner h2, .ori-privacy-dialog h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.ori-privacy-banner p, .ori-privacy-dialog p { margin: 0 0 0.9rem; }
+
+.ori-privacy-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.ori-privacy-actions button {
+  min-height: 44px;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--accent-dark);
+  border-radius: 8px;
+  background: var(--accent-dark);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ori-privacy-actions button:hover { background: var(--accent); }
+.ori-privacy-links { display: flex; flex-wrap: wrap; gap: 0 0.8rem; }
+.ori-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.ori-privacy-link:focus-visible, .ori-privacy-actions button:focus-visible { outline: 3px solid #2171a6; outline-offset: 3px; }
+.ori-privacy-dialog > .ori-privacy-link { margin-top: 0.55rem; }
+
+@media print {
+  .ori-privacy-banner, .ori-privacy-launcher, .ori-privacy-dialog { display: none !important; }
+  .ori-privacy-dialog::backdrop { display: none; }
+}
