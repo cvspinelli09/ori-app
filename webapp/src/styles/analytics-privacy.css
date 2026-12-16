@@ -1,4 +1,4 @@
-.ori-privacy-banner, .ori-privacy-launcher, .ori-privacy-dialog {
+.ori-privacy-banner, .ori-privacy-dialog {
   color: var(--accent-dark);
   background: var(--surface);
   border: 1px solid #c9d3e1;
@@ -8,7 +8,7 @@
   text-align: left;
 }
 
-.ori-privacy-banner, .ori-privacy-launcher {
+.ori-privacy-banner {
   position: fixed;
   z-index: 12000;
   right: max(1rem, env(safe-area-inset-right));
@@ -18,7 +18,6 @@
 
 .ori-privacy-banner, .ori-privacy-dialog { padding: 1.1rem; }
 .ori-privacy-banner { width: 25rem; }
-.ori-privacy-launcher { padding: 0.3rem 0.65rem; }
 .ori-privacy-dialog {
   position: fixed;
   inset: 0;
@@ -64,6 +63,6 @@
 .ori-privacy-dialog > .ori-privacy-link { margin-top: 0.55rem; }
 
 @media print {
-  .ori-privacy-banner, .ori-privacy-launcher, .ori-privacy-dialog { display: none !important; }
+  .ori-privacy-banner, .ori-privacy-dialog { display: none !important; }
   .ori-privacy-dialog::backdrop { display: none; }
 }

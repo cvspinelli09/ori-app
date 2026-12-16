@@ -1,5 +1,21 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
+export function PrivacyPreferencesLink() {
+  if (!analytics.showControls) {
+    return <strong>Preferências de privacidade</strong>;
+  }
+
+  return (
+    <button
+      type="button"
+      className="ori-privacy-link"
+      aria-haspopup="dialog"
+      onClick={() => window.dispatchEvent(new Event('ori:privacy-preferences'))}
+    >
+      Preferências de privacidade
+    </button>
+  );
+}
 import { useAuth } from '../context/AuthContext';
 import { analytics } from '../lib/analytics';
 import '../styles/analytics-privacy.css';
@@ -24,8 +40,8 @@ function PreferencesDialog({ choice, onChoice, onClose }) {
   return <dialog ref={dialog} className="ori-privacy-dialog" aria-labelledby="ori-privacy-dialog-title"
     data-clarity-mask="true" onCancel={(event) => { event.preventDefault(); onClose(); }}>
     <h2 ref={title} tabIndex={-1} id="ori-privacy-dialog-title">Preferências de privacidade</h2>
-    <p>O site, o catálogo e sua conta funcionam com as duas opções.</p>
-    <p>O Google Analytics mede visitas e interações. O Microsoft Clarity ajuda a avaliar a navegação nas áreas públicas elegíveis da página inicial e do catálogo.</p>
+    <p>Utilizamos cookies para melhorar sua experiência com a ORI.</p>
+    <p>Você pode alterar sua escolha a qualquer momento, sem perder o acesso ao site ou ao catálogo.</p>
     <p><strong>Cookies analíticos</strong> · {choice === 'accepted' ? 'Aceitos' : choice === 'declined' ? 'Recusados' : 'Sem escolha'}</p>
     <ChoiceButtons onChoice={onChoice} />
     <button type="button" className="ori-privacy-link" onClick={onClose}>Fechar preferências</button>
@@ -35,12 +51,26 @@ function PreferencesDialog({ choice, onChoice, onClose }) {
 function PrivacyControls({ choice }) {
   const [open, setOpen] = useState(false);
   const preferences = useRef(null);
+  const externalTrigger = useRef(null);
   const focusAfterClose = useRef(false);
+    useLayoutEffect(() => {
+    function openPreferences() {
+      externalTrigger.current = document.activeElement;
+      setOpen(true);
+    }
+
+    window.addEventListener('ori:privacy-preferences', openPreferences);
+
+    return () => {
+      window.removeEventListener('ori:privacy-preferences', openPreferences);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (!open && focusAfterClose.current) {
       focusAfterClose.current = false;
-      preferences.current?.focus({ preventScroll: true });
+      (externalTrigger.current ?? preferences.current)?.focus({ preventScroll: true });
+      externalTrigger.current = null;
     }
   }, [choice, open]);
 
@@ -62,10 +92,10 @@ function PrivacyControls({ choice }) {
   return <>
     {choice === null ? <aside className="ori-privacy-banner" aria-labelledby="ori-privacy-title" data-clarity-mask="true" hidden={open}>
       <h2 id="ori-privacy-title">Privacidade e cookies</h2>
-      <p>Utilizamos cookies e tecnologias de análise para entender como você utiliza nosso site e melhorar sua experiência de navegação no catálogo da ORI.</p>
+      <p>Usamos cookies, com sua permissão, para melhorar sua experiência de navegação no site da ORI.</p>
       <ChoiceButtons onChoice={decide} />
       <div className="ori-privacy-links">{manage}<a className="ori-privacy-link" href="/politica-de-privacidade">Política de privacidade</a></div>
-    </aside> : <aside className="ori-privacy-launcher" data-clarity-mask="true" hidden={open}>{manage}</aside>}
+    </aside> : null}
     {open && <PreferencesDialog choice={choice} onChoice={decide} onClose={close} />}
   </>;
 }
