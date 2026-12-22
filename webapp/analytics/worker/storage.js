@@ -125,6 +125,11 @@ export function supabaseStorage(env, fetcher, trace = () => {}) {
         throw new CollectionError('collector_failure');
       }
     },
+    async finishCatalog(period, end, reports) {
+      if (await call('catalog_finish', {p_period_days:period,p_window_to:end,p_reports:reports},0) !== true) {
+        throw new CollectionError('collector_failure');
+      }
+    },
     prune(days) { return call('prune', { p_days: days }); },
   };
 }
