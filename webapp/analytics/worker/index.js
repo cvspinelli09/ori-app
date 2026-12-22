@@ -1,3 +1,4 @@
+import { runCatalogCollection } from './catalog.js';
 import { analyticsReports } from '../../src/lib/analyticsHistoryReports.js';
 import { collectGa4 } from './ga4.js';
 import { collectClarity } from './clarity.js';
@@ -122,6 +123,20 @@ function diagnosticSource(controller, env) {
 export async function scheduledCollection(controller, env, dependencies) {
   if (env.ANALYTICS_DIAGNOSTIC_MODE === 'true') return diagnosticSource(controller, env);
   if (env.ANALYTICS_COLLECTION_ENABLED !== 'true') return 'disabled';
+  // Separate opt-in path. Legacy routing and storage stay untouched.
+  const catalogGroups = ['short','long'].filter(group =>
+    env['CATALOG_'+group.toUpperCase()+'_CRON_UTC'] &&
+    env['CATALOG_'+group.toUpperCase()+'_CRON_UTC'] === controller.cron);
+  if (catalogGroups.length) {
+    if (catalogGroups.length !== 1 || Object.values(sources).some(source => env[source.cron] === controller.cron)) {
+      throw new CollectionError('configuration');
+    }
+    const catalogGroup = catalogGroups[0];
+    if (env.CATALOG_COLLECTION_ENABLED !== 'true') return 'disabled';
+    const trace = dependencies?.trace ?? (entry => console.log(JSON.stringify({event:'ori_catalog_collection',...entry})));
+    return runCatalogCollection(catalogGroup, controller.scheduledTime, env, {...dependencies,trace});
+  }
+
   const trace = dependencies?.trace ?? (env.ANALYTICS_OPERATIONAL_TRACE === 'true'
     ? (entry) => console.log(JSON.stringify({ event: 'ori_analytics_operation', ...entry })) : undefined);
   const source = Object.keys(sources).filter((name) => env[sources[name].cron] &&
